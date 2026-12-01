@@ -1,9 +1,26 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!-- Sipy is dark-only, so there is no values-night override. -->
+    <style name="Base.Theme.Sipy" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/sipy_accent</item>
+        <item name="colorOnPrimary">@color/sipy_on_accent</item>
+        <item name="colorSecondary">@color/sipy_water</item>
+        <item name="colorError">@color/sipy_error</item>
+        <item name="android:colorBackground">@color/sipy_background</item>
+        <item name="colorSurface">@color/sipy_background</item>
+        <item name="colorOnSurface">@color/sipy_text</item>
+        <item name="colorOnBackground">@color/sipy_text</item>
+        <item name="colorOnSurfaceVariant">@color/sipy_text_muted</item>
+        <item name="colorOutline">@color/sipy_outline</item>
+        <item name="android:textColorPrimary">@color/sipy_text</item>
+        <item name="android:textColorSecondary">@color/sipy_text_muted</item>
+
+        <item name="sipyPrimaryButtonStyle">@style/Widget.Sipy.Button.Primary</item>
+        <item name="sipyOutlinedButtonStyle">@style/Widget.Sipy.Button.Outlined</item>
+        <item name="sipyTextButtonStyle">@style/Widget.Sipy.Button.Text</item>
+        <item name="sipyToggleButtonStyle">@style/Widget.Sipy.Button.Toggle</item>
+        <item name="sipyIconButtonStyle">@style/Widget.Sipy.Button.Icon</item>
+        <item name="textInputStyle">@style/Widget.Sipy.TextInput</item>
     </style>
 
-    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
+    <style name="Theme.Sipy" parent="Base.Theme.Sipy" />
 </resources>

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Sipy palette, taken from the "Sipy App" design canvas. -->
+    <color name="sipy_background">#FF0C2E00</color>
+    <color name="sipy_surface">#FF1A440E</color>
+    <color name="sipy_nav">#FF2F6A22</color>
+
+    <color name="sipy_text">#FFEEF3E6</color>
+    <color name="sipy_text_strong">#FFFDFDFD</color>
+    <color name="sipy_text_muted">#FFA9BDAF</color>
+
+    <color name="sipy_accent">#FFD4F36B</color>
+    <color name="sipy_on_accent">#FF0C2E00</color>
+    <color name="sipy_water">#FF7BD8F2</color>
+    <color name="sipy_heat">#FFFF9F66</color>
+    <color name="sipy_error">#FFFFB4A8</color>
+
+    <!-- sipy_text at 30% / 40% alpha, used for strokes. -->
+    <color name="sipy_outline">#4DEEF3E6</color>
+    <color name="sipy_outline_strong">#66EEF3E6</color>
 </resources>
