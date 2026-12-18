@@ -8,26 +8,27 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.example.myapplication.AppContainer;
 import com.example.myapplication.R;
-import com.example.myapplication.SipyApplication;
 import com.example.myapplication.auth.AuthFailure;
-import com.example.myapplication.auth.validation.EmailPasswordValidator;
-import com.example.myapplication.auth.validation.ValidationError;
 import com.example.myapplication.auth.validation.ValidationResult;
 import com.example.myapplication.ui.button.Loadable;
 import com.example.myapplication.ui.click.DebouncedClickListener;
+import com.example.myapplication.ui.common.ErrorMessages;
+import com.example.myapplication.ui.common.Texts;
+import com.example.myapplication.ui.common.WindowInsets;
+import com.example.myapplication.ui.main.MainActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+/** Screen 1 · Вход. */
 public final class LoginActivity extends AppCompatActivity implements LoginContract.View {
+
     private LoginContract.Presenter presenter;
+    private ErrorMessages messages;
     private View root;
     private TextInputLayout emailLayout;
     private TextInputLayout passwordLayout;
@@ -39,25 +40,29 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
     private TextView submitButton;
     private TextView switchModeHint;
     private TextView switchModeButton;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
         bindViews();
-        applySystemBarInsets();
-        presenter = ((SipyApplication) getApplication()).container().newLoginPresenter();
+        WindowInsets.padForSystemBars(root);
+        messages = new ErrorMessages(this);
+        presenter = AppContainer.from(this).newLoginPresenter();
         submitButton.setOnClickListener(DebouncedClickListener.wrap(v -> submit()));
         switchModeButton.setOnClickListener(v -> presenter.onSwitchModeClicked());
         passwordInput.setOnEditorActionListener((v, actionId, event) -> submitFromKeyboard());
         confirmInput.setOnEditorActionListener((v, actionId, event) -> submitFromKeyboard());
         presenter.attach(this);
     }
+
     @Override
     protected void onDestroy() {
         presenter.detach();
         super.onDestroy();
     }
+
     private void bindViews() {
         root = findViewById(R.id.login_root);
         emailLayout = findViewById(R.id.email_layout);
@@ -71,27 +76,18 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
         switchModeHint = findViewById(R.id.switch_mode_hint);
         switchModeButton = findViewById(R.id.switch_mode_button);
     }
-    private void applySystemBarInsets() {
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
-    }
+
     private boolean submitFromKeyboard() {
         if (!submitLoading.isLoading()) {
             submit();
         }
         return true;
     }
+
     private void submit() {
-        presenter.onSubmitClicked(textOf(emailInput), textOf(passwordInput), textOf(confirmInput));
+        presenter.onSubmitClicked(Texts.of(emailInput), Texts.of(passwordInput), Texts.of(confirmInput));
     }
-    @NonNull
-    private static String textOf(@NonNull TextInputEditText input) {
-        CharSequence text = input.getText();
-        return text == null ? "" : text.toString();
-    }
+
     @Override
     public void renderMode(@NonNull AuthMode mode) {
         boolean signUp = mode == AuthMode.SIGN_UP;
@@ -101,18 +97,21 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
         switchModeHint.setText(signUp ? R.string.login_hint_has_account : R.string.login_hint_no_account);
         switchModeButton.setText(signUp ? R.string.login_action_sign_in : R.string.login_action_sign_up);
     }
+
     @Override
     public void showFieldErrors(@NonNull ValidationResult result) {
-        emailLayout.setError(messageFor(result.email()));
-        passwordLayout.setError(messageFor(result.password()));
-        confirmLayout.setError(messageFor(result.confirmation()));
+        emailLayout.setError(messages.of(result.email()));
+        passwordLayout.setError(messages.of(result.password()));
+        confirmLayout.setError(messages.of(result.confirmation()));
     }
+
     @Override
     public void clearFieldErrors() {
         emailLayout.setError(null);
         passwordLayout.setError(null);
         confirmLayout.setError(null);
     }
+
     @Override
     public void setLoading(boolean loading) {
         submitLoading.setLoading(loading);
@@ -121,44 +120,15 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
         confirmLayout.setEnabled(!loading);
         switchModeButton.setEnabled(!loading);
     }
+
     @Override
     public void showAuthFailure(@NonNull AuthFailure failure) {
-        Snackbar.make(root, messageFor(failure), Snackbar.LENGTH_LONG).show();
+        Snackbar.make(root, messages.of(failure), Snackbar.LENGTH_LONG).show();
     }
+
     @Override
     public void navigateAfterAuth(@NonNull AuthMode completedMode) {
-        @StringRes int screen = completedMode == AuthMode.SIGN_IN ? R.string.screen_home : R.string.screen_add_device;
-        Snackbar.make(root, getString(R.string.todo_screen_not_ready, getString(screen)), Snackbar.LENGTH_LONG).show();
-    }
-    @Nullable
-    private String messageFor(@Nullable ValidationError error) {
-        if (error == null) {
-            return null;
-        }
-        switch (error) {
-            case REQUIRED:
-                return getString(R.string.error_required);
-            case INVALID_EMAIL:
-                return getString(R.string.error_invalid_email);
-            case PASSWORD_TOO_SHORT:
-                return getString(R.string.error_password_too_short, EmailPasswordValidator.MIN_PASSWORD_LENGTH);
-            case PASSWORDS_DONT_MATCH:
-                return getString(R.string.error_passwords_mismatch);
-            default:
-                throw new IllegalArgumentException("Unhandled " + error);
-        }
-    }
-    @StringRes
-    private static int messageFor(@NonNull AuthFailure failure) {
-        switch (failure) {
-            case INVALID_CREDENTIALS:
-                return R.string.auth_error_invalid_credentials;
-            case ACCOUNT_EXISTS:
-                return R.string.auth_error_account_exists;
-            case NETWORK:
-                return R.string.auth_error_network;
-            default:
-                return R.string.auth_error_unknown;
-        }
+        startActivity(MainActivity.fresh(this));
+        finish();
     }
 }

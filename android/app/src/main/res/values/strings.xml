@@ -4,6 +4,20 @@
     <!-- Shared -->
     <string name="button_loading">Зарежда…</string>
 
+    <!-- Errors -->
+    <string name="error_required">Попълни полето</string>
+    <string name="error_invalid_email">Невалиден имейл</string>
+    <string name="error_password_too_short">Поне %1$d символа</string>
+    <string name="error_passwords_mismatch">Паролите не съвпадат</string>
+    <string name="error_too_long">До %1$d символа</string>
+    <string name="error_invalid_format">Невалиден формат</string>
+    <string name="error_network">Няма връзка. Опитай отново.</string>
+    <string name="error_not_signed_in">Влез отново в профила си.</string>
+    <string name="error_not_found">Не е намерено. Може да е изтрито.</string>
+    <string name="error_unknown">Нещо се обърка. Опитай отново.</string>
+    <string name="auth_error_invalid_credentials">Грешен имейл или парола</string>
+    <string name="auth_error_account_exists">Вече има профил с този имейл</string>
+
     <!-- Screen 1: login / register -->
     <string name="login_tagline">Интелигентна система за поливане</string>
     <string name="login_email">Имейл</string>
@@ -14,18 +28,9 @@
     <string name="login_hint_no_account">Нямаш профил?</string>
     <string name="login_hint_has_account">Имаш профил?</string>
 
-    <string name="error_required">Попълни полето</string>
-    <string name="error_invalid_email">Невалиден имейл</string>
-    <string name="error_password_too_short">Поне %1$d символа</string>
-    <string name="error_passwords_mismatch">Паролите не съвпадат</string>
-
-    <string name="auth_error_invalid_credentials">Грешен имейл или парола</string>
-    <string name="auth_error_account_exists">Вече има профил с този имейл</string>
-    <string name="auth_error_network">Няма връзка. Опитай отново.</string>
-    <string name="auth_error_unknown">Нещо се обърка. Опитай отново.</string>
-
-    <!-- Placeholder until screens 2 and 3 exist -->
-    <string name="todo_screen_not_ready">Екранът „%1$s“ още не е готов</string>
-    <string name="screen_home">Начало</string>
-    <string name="screen_add_device">Добави устройство</string>
+    <!-- Bottom navigation -->
+    <string name="tab_home">Начало</string>
+    <string name="tab_plan">План</string>
+    <string name="tab_climate">Климат</string>
+    <string name="placeholder_coming_soon">Очаквайте скоро.</string>
 </resources>
