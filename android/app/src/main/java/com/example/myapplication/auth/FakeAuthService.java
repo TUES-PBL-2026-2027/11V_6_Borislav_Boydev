@@ -1,18 +1,13 @@
-package com.example.myapplication.auth;
+package tues.sipy.app.auth;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.core.ResultDispatcher;
+import tues.sipy.app.core.ResultDispatcher;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Stand-in for AWS Cognito until the backend exists. Keeps accounts in memory and answers the
- * way Cognito would: a wrong password or unknown email is {@link AuthFailure#INVALID_CREDENTIALS}
- * (Cognito does not reveal which), a taken email is {@link AuthFailure#ACCOUNT_EXISTS}.
- */
 public final class FakeAuthService implements AuthService {
 
     private final Map<String, String> passwordsByEmail = new HashMap<>();
@@ -24,7 +19,6 @@ public final class FakeAuthService implements AuthService {
         this.dispatcher = dispatcher;
     }
 
-    /** Creates an account at once, without the simulated delay. For seeding demo data. */
     public void addAccount(@NonNull String email, @NonNull String password) {
         passwordsByEmail.put(key(email), password);
     }

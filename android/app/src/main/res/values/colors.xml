@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Sipy palette, taken from the "Sipy App" design canvas. -->
     <color name="sipy_background">#FF0C2E00</color>
     <color name="sipy_surface">#FF1A440E</color>
     <color name="sipy_nav">#FF2F6A22</color>
@@ -16,8 +15,8 @@
     <color name="sipy_heat">#FFFF9F66</color>
     <color name="sipy_error">#FFFFB4A8</color>
 
-    <!-- sipy_text at 12% / 30% / 40% alpha, used for dividers and strokes. -->
     <color name="sipy_outline">#4DEEF3E6</color>
     <color name="sipy_outline_strong">#66EEF3E6</color>
-    <!-- sipy_accent at 12%: the selected row in the device sheet. -->
+    <color name="sipy_accent_soft">#1FD4F36B</color>
+    <color name="sipy_grid">#1FEEF3E6</color>
 </resources>

@@ -1,23 +1,17 @@
-# Android Studio / IntelliJ settings (per machine, regenerated on open)
 /.idea/
 *.iml
 
-# Gradle caches and build output
 .gradle/
 build/
 .kotlin/
 
-# Machine-specific paths (SDK location)
 local.properties
 
-# Native builds
 .externalNativeBuild/
 .cxx/
 
-# Android Studio captures and signing keys
 /captures/
 *.jks
 *.keystore
 
-# Logs
 *.log

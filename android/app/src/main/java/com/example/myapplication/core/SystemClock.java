@@ -1,10 +1,9 @@
-package com.example.myapplication.core;
+package tues.sipy.app.core;
 
 import androidx.annotation.NonNull;
 
 import java.util.TimeZone;
 
-/** The device's wall clock and default time zone. */
 public final class SystemClock implements Clock {
 
     @Override

@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.click;
+package tues.sipy.app.ui.click;
 
 import android.os.SystemClock;
 import android.view.View;

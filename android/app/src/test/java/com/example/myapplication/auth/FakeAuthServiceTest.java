@@ -1,4 +1,4 @@
-package com.example.myapplication.auth;
+package tues.sipy.app.auth;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -6,7 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.testing.QueuedDispatcher;
+import tues.sipy.app.testing.QueuedDispatcher;
 
 import org.junit.Test;
 

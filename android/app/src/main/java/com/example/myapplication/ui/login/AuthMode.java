@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.login;
+package tues.sipy.app.ui.login;
 
 import androidx.annotation.NonNull;
 

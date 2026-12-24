@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.login;
+package tues.sipy.app.ui.login;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -7,12 +7,12 @@ import static org.junit.Assert.assertTrue;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.auth.AuthCallback;
-import com.example.myapplication.auth.AuthFailure;
-import com.example.myapplication.auth.AuthService;
-import com.example.myapplication.auth.Credentials;
-import com.example.myapplication.auth.validation.EmailPasswordValidator;
-import com.example.myapplication.auth.validation.ValidationResult;
+import tues.sipy.app.auth.AuthCallback;
+import tues.sipy.app.auth.AuthFailure;
+import tues.sipy.app.auth.AuthService;
+import tues.sipy.app.auth.Credentials;
+import tues.sipy.app.auth.validation.EmailPasswordValidator;
+import tues.sipy.app.auth.validation.ValidationResult;
 
 import org.junit.Before;
 import org.junit.Test;

@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package tues.sipy.app;
 
 import android.app.Application;
 

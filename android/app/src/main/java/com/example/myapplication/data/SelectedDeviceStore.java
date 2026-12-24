@@ -1,8 +1,7 @@
-package com.example.myapplication.data;
+package tues.sipy.app.data;
 
 import androidx.annotation.Nullable;
 
-/** Remembers which device the user is looking at, across screens and app restarts. */
 public interface SelectedDeviceStore {
 
     @Nullable

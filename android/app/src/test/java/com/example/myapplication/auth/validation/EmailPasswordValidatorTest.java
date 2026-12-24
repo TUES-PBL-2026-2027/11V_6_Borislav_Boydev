@@ -1,4 +1,4 @@
-package com.example.myapplication.auth.validation;
+package tues.sipy.app.auth.validation;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;

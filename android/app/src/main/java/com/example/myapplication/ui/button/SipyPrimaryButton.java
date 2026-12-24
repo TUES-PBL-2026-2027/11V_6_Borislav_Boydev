@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.button;
+package tues.sipy.app.ui.button;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -6,7 +6,7 @@ import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.myapplication.R;
+import tues.sipy.app.R;
 import com.google.android.material.button.MaterialButton;
 
 public class SipyPrimaryButton extends MaterialButton implements Loadable {

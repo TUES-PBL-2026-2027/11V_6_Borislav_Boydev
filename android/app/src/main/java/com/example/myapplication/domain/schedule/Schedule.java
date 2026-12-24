@@ -1,12 +1,8 @@
-package com.example.myapplication.domain.schedule;
+package tues.sipy.app.domain.schedule;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/**
- * A watering rule of one device: start at {@link #startMinute()}, repeat every
- * {@link #interval()}, open the valve for {@link #durationMinutes()}. Immutable.
- */
 public final class Schedule {
 
     public static final long NOT_SKIPPED = 0L;
@@ -21,12 +17,6 @@ public final class Schedule {
     private final long anchorDay;
     private final long skippedOccurrence;
 
-    /**
-     * @param id                null until the backend has stored it
-     * @param startMinute       minutes after local midnight, 0–1439
-     * @param anchorDay         local epoch day of the first run; multi-day intervals count from it
-     * @param skippedOccurrence the one run the user cancelled, epoch millis, or {@link #NOT_SKIPPED}
-     */
     public Schedule(@Nullable String id, @NonNull String deviceId, @NonNull String name, int startMinute,
                     @NonNull RepeatInterval interval, int durationMinutes, boolean enabled,
                     long anchorDay, long skippedOccurrence) {

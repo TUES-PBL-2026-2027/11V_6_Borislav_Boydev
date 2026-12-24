@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.button;
+package tues.sipy.app.ui.button;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import androidx.annotation.NonNull;
 import androidx.core.view.ViewCompat;
 
-import com.example.myapplication.R;
+import tues.sipy.app.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicatorSpec;
 import com.google.android.material.progressindicator.IndeterminateDrawable;

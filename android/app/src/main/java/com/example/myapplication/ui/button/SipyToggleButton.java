@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.button;
+package tues.sipy.app.ui.button;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.myapplication.R;
+import tues.sipy.app.R;
 import com.google.android.material.button.MaterialButton;
 
 public class SipyToggleButton extends MaterialButton {

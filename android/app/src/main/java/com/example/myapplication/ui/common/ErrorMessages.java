@@ -1,19 +1,18 @@
-package com.example.myapplication.ui.common;
+package tues.sipy.app.ui.common;
 
 import android.content.Context;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.myapplication.R;
-import com.example.myapplication.auth.AuthFailure;
-import com.example.myapplication.auth.validation.EmailPasswordValidator;
-import com.example.myapplication.auth.validation.ValidationError;
-import com.example.myapplication.data.DataError;
-import com.example.myapplication.domain.validation.InputError;
-import com.example.myapplication.domain.validation.NameRules;
+import tues.sipy.app.R;
+import tues.sipy.app.auth.AuthFailure;
+import tues.sipy.app.auth.validation.EmailPasswordValidator;
+import tues.sipy.app.auth.validation.ValidationError;
+import tues.sipy.app.data.DataError;
+import tues.sipy.app.domain.validation.InputError;
+import tues.sipy.app.domain.validation.NameRules;
 
-/** Turns error codes from the domain and data layers into text for the user. */
 public final class ErrorMessages {
 
     private final Context context;
@@ -31,6 +30,10 @@ public final class ErrorMessages {
                 return context.getString(R.string.error_not_signed_in);
             case NOT_FOUND:
                 return context.getString(R.string.error_not_found);
+            case INVALID_DEVICE_CODE:
+                return context.getString(R.string.error_invalid_device_code);
+            case DEVICE_ALREADY_CLAIMED:
+                return context.getString(R.string.error_device_already_claimed);
             default:
                 return context.getString(R.string.error_unknown);
         }

@@ -1,6 +1,5 @@
-package com.example.myapplication.domain.validation;
+package tues.sipy.app.domain.validation;
 
-/** What is wrong with one form field outside the login screen. */
 public enum InputError {
     REQUIRED,
     TOO_LONG,

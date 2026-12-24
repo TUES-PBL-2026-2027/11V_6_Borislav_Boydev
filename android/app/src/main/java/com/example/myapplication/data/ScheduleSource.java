@@ -1,12 +1,11 @@
-package com.example.myapplication.data;
+package tues.sipy.app.data;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.domain.schedule.Schedule;
+import tues.sipy.app.domain.schedule.Schedule;
 
 import java.util.List;
 
-/** Reads a device's watering schedules. */
 public interface ScheduleSource {
 
     void getSchedules(@NonNull String deviceId, @NonNull DataCallback<List<Schedule>> callback);

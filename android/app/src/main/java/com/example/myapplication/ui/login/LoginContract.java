@@ -1,9 +1,9 @@
-package com.example.myapplication.ui.login;
+package tues.sipy.app.ui.login;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.auth.AuthFailure;
-import com.example.myapplication.auth.validation.ValidationResult;
+import tues.sipy.app.auth.AuthFailure;
+import tues.sipy.app.auth.validation.ValidationResult;
 
 public interface LoginContract {
     interface View {

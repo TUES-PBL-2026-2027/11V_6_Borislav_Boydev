@@ -1,10 +1,9 @@
-package com.example.myapplication.core;
+package tues.sipy.app.core;
 
 import android.os.Handler;
 
 import androidx.annotation.NonNull;
 
-/** Delivers results on the main thread after a fixed delay, like a network round trip. */
 public final class MainThreadDispatcher implements ResultDispatcher {
 
     private final Handler mainHandler;

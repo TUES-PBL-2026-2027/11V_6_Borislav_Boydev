@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.button;
+package tues.sipy.app.ui.button;
 
 public interface Loadable {
     void setLoading(boolean loading);

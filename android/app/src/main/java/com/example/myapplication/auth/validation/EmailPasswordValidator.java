@@ -1,16 +1,10 @@
-package com.example.myapplication.auth.validation;
+package tues.sipy.app.auth.validation;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.regex.Pattern;
 
-/**
- * Default rules: a plausible email, and on sign-up a password of at least
- * {@link #MIN_PASSWORD_LENGTH} characters (Cognito's default minimum) typed the same twice.
- *
- * <p>Plain Java on purpose (no {@code android.util.Patterns}), so it runs in local unit tests.
- */
 public final class EmailPasswordValidator implements CredentialsValidator {
 
     public static final int MIN_PASSWORD_LENGTH = 8;

@@ -1,24 +1,26 @@
-package com.example.myapplication.ui.common;
+package tues.sipy.app.ui.common;
 
+import android.graphics.Color;
 import android.view.View;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-/** Edge-to-edge helpers: keep content clear of the status bar, navigation bar and keyboard. */
 public final class WindowInsets {
 
     private WindowInsets() {
     }
 
-    /** Pads {@code root} by the system bars and the keyboard. */
-    public static void padForSystemBars(@NonNull View root) {
-        pad(root, WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+    public static void drawBehindSystemBars(@NonNull ComponentActivity activity) {
+        SystemBarStyle dark = SystemBarStyle.dark(Color.TRANSPARENT);
+        EdgeToEdge.enable(activity, dark, dark);
     }
 
-    /** Pads {@code view} by the status bar only, for screens whose bottom bar handles the rest. */
     public static void padForStatusBar(@NonNull View view) {
         pad(view, WindowInsetsCompat.Type.statusBars());
     }

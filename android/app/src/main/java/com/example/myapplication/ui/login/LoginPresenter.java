@@ -1,14 +1,14 @@
-package com.example.myapplication.ui.login;
+package tues.sipy.app.ui.login;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.myapplication.auth.AuthCallback;
-import com.example.myapplication.auth.AuthFailure;
-import com.example.myapplication.auth.AuthService;
-import com.example.myapplication.auth.Credentials;
-import com.example.myapplication.auth.validation.CredentialsValidator;
-import com.example.myapplication.auth.validation.ValidationResult;
+import tues.sipy.app.auth.AuthCallback;
+import tues.sipy.app.auth.AuthFailure;
+import tues.sipy.app.auth.AuthService;
+import tues.sipy.app.auth.Credentials;
+import tues.sipy.app.auth.validation.CredentialsValidator;
+import tues.sipy.app.auth.validation.ValidationResult;
 
 public final class LoginPresenter implements LoginContract.Presenter {
     private final AuthService authService;

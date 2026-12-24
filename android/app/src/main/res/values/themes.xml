@@ -1,5 +1,4 @@
 <resources>
-    <!-- Sipy is dark-only, so there is no values-night override. -->
     <style name="Base.Theme.Sipy" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/sipy_accent</item>
         <item name="colorOnPrimary">@color/sipy_on_accent</item>
@@ -11,7 +10,6 @@
         <item name="colorError">@color/sipy_error</item>
         <item name="android:colorBackground">@color/sipy_background</item>
         <item name="colorSurface">@color/sipy_background</item>
-        <!-- Dialogs, sheets and pickers sit on the card green -->
         <item name="colorSurfaceContainerLowest">@color/sipy_surface</item>
         <item name="colorSurfaceContainerLow">@color/sipy_surface</item>
         <item name="colorSurfaceContainer">@color/sipy_surface</item>

@@ -1,8 +1,7 @@
-package com.example.myapplication.auth;
+package tues.sipy.app.auth;
 
 import androidx.annotation.NonNull;
 
-/** Email and password the user typed. Immutable. */
 public final class Credentials {
 
     private final String email;

@@ -1,8 +1,7 @@
-package com.example.myapplication.auth.validation;
+package tues.sipy.app.auth.validation;
 
 import androidx.annotation.Nullable;
 
-/** Per-field errors of a login or registration form. A {@code null} field has no error. */
 public final class ValidationResult {
 
     @Nullable private final ValidationError email;

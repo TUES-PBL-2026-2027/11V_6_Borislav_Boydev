@@ -1,9 +1,8 @@
-package com.example.myapplication.domain.validation;
+package tues.sipy.app.domain.validation;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/** Rules for the user-chosen names of devices and schedules: not blank, not too long. */
 public final class NameRules {
 
     public static final int MAX_LENGTH = 30;

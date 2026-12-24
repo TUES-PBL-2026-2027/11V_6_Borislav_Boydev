@@ -1,11 +1,7 @@
-package com.example.myapplication.domain.schedule;
+package tues.sipy.app.domain.schedule;
 
 import androidx.annotation.NonNull;
 
-/**
- * How often a schedule repeats. Only values that either divide a day or are whole days are
- * offered, so every schedule lands on the same clock times each day (or each N days).
- */
 public enum RepeatInterval {
     HOURS_1(1),
     HOURS_2(2),
@@ -29,17 +25,14 @@ public enum RepeatInterval {
         return hours;
     }
 
-    /** True when the schedule runs several times a day. */
     public boolean isSubDaily() {
         return hours < 24;
     }
 
-    /** Runs per day; only meaningful when {@link #isSubDaily()}. */
     public int timesPerDay() {
         return 24 / hours;
     }
 
-    /** Days between runs; only meaningful when not {@link #isSubDaily()}. */
     public int everyDays() {
         return hours / 24;
     }

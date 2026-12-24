@@ -1,10 +1,10 @@
-package com.example.myapplication.domain;
+package tues.sipy.app.domain;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 
-import com.example.myapplication.domain.device.DeviceCode;
+import tues.sipy.app.domain.device.DeviceCode;
 
 import org.junit.Test;
 

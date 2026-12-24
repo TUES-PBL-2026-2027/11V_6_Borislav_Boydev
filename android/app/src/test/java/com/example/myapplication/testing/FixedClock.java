@@ -1,12 +1,11 @@
-package com.example.myapplication.testing;
+package tues.sipy.app.testing;
 
 import androidx.annotation.NonNull;
 
-import com.example.myapplication.core.Clock;
+import tues.sipy.app.core.Clock;
 
 import java.util.TimeZone;
 
-/** A clock that only moves when the test says so. */
 public final class FixedClock implements Clock {
 
     private long now;

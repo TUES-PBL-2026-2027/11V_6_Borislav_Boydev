@@ -1,18 +1,15 @@
-package com.example.myapplication.domain.device;
+package tues.sipy.app.domain.device;
 
 import androidx.annotation.NonNull;
 
-/** A Sipy controller that belongs to the signed-in user. Immutable. */
 public final class Device {
+
+    private static final long ONLINE_WINDOW_MS = 10 * 60_000L;
 
     private final String id;
     private final String name;
     private final long lastSeenAt;
 
-    /**
-     * @param id         the public part of the sticker code, e.g. {@code SIPY-4F2A}
-     * @param lastSeenAt when the device last reported to the cloud, epoch millis
-     */
     public Device(@NonNull String id, @NonNull String name, long lastSeenAt) {
         this.id = id;
         this.name = name;
@@ -31,6 +28,10 @@ public final class Device {
 
     public long lastSeenAt() {
         return lastSeenAt;
+    }
+
+    public boolean isOnline(long now) {
+        return now - lastSeenAt <= ONLINE_WINDOW_MS;
     }
 
     @NonNull
