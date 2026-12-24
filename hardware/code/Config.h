@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include <time.h>
 
 #define SIPY_DEBUG 1
 
@@ -34,6 +35,10 @@ constexpr const char* TIME_ZONE = "EET-2EEST,M3.5.0/3,M10.5.0/4";
 constexpr const char* NTP_SERVER = "pool.ntp.org";
 constexpr uint32_t NTP_TIMEOUT_MS = 10000;
 constexpr uint32_t UNSYNCED_RETRY_S = 10 * 60;
+constexpr time_t EARLIEST_VALID_TIME = 1767225600;
+
+constexpr const char* PORTAL_TITLE = "Sipy";
+constexpr const char* STORAGE_NAMESPACE = "sipy";
 
 constexpr uint32_t TELEMETRY_PERIOD_S = 30 * 60;
 constexpr uint32_t WAKE_BEFORE_WATERING_S = 30;
