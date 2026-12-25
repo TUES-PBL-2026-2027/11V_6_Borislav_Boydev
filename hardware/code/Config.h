@@ -11,9 +11,9 @@
 #define LOG(...)
 #endif
 
-#define SIPY_FAKE_SCHEDULES 0
-#define SIPY_FAKE_TEMPERATURE 0
-#define SIPY_FAKE_TEMPERATURE_C 0.5f
+#define SIPY_MOCK_SCHEDULES 0
+#define SIPY_MOCK_TEMPERATURE 0
+#define SIPY_MOCK_TEMPERATURE_C 0.5f
 
 namespace config {
 
@@ -28,6 +28,7 @@ constexpr uint32_t SERIAL_BAUD = 115200;
 
 constexpr uint32_t WIFI_CONNECT_TIMEOUT_S = 15;
 constexpr uint32_t PORTAL_TIMEOUT_S = 5 * 60;
+constexpr uint32_t MIN_PORTAL_S = 60;
 constexpr uint8_t MAX_WIFI_FAILURES = 3;
 constexpr uint32_t BOOT_HOLD_MS = 5000;
 
