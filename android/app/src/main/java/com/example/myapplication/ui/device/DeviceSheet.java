@@ -20,18 +20,17 @@ final class DeviceSheet {
     }
 
     static void show(@NonNull Context context, @NonNull DeviceSelection selection,
-                     @NonNull Consumer<String> onChosen, @NonNull Runnable onAdd) {
+                     @NonNull Consumer<String> onChosen) {
         BottomSheetDialog sheet = new BottomSheetDialog(context);
         sheet.setContentView(R.layout.sheet_devices);
         ViewGroup list = sheet.findViewById(R.id.device_list);
-        View add = sheet.findViewById(R.id.sheet_add_device);
-        if (list == null || add == null) {
+        if (list == null) {
             return;
         }
         for (Device device : selection.devices()) {
             View row = LayoutInflater.from(context).inflate(R.layout.item_device, list, false);
             ((TextView) row.findViewById(R.id.device_name)).setText(device.name());
-            ((TextView) row.findViewById(R.id.device_id)).setText(device.id());
+            ((TextView) row.findViewById(R.id.device_id)).setText(device.codename());
             row.setSelected(device == selection.selected());
             row.setOnClickListener(v -> {
                 sheet.dismiss();
@@ -39,10 +38,6 @@ final class DeviceSheet {
             });
             list.addView(row);
         }
-        add.setOnClickListener(v -> {
-            sheet.dismiss();
-            onAdd.run();
-        });
         sheet.show();
     }
 }

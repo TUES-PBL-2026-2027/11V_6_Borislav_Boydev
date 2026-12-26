@@ -8,13 +8,11 @@ import static org.junit.Assert.assertTrue;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import tues.sipy.app.auth.InMemorySession;
 import tues.sipy.app.data.DataError;
-import tues.sipy.app.data.fake.DemoData;
-import tues.sipy.app.data.fake.FakeSipyCloud;
 import tues.sipy.app.domain.schedule.RepeatInterval;
 import tues.sipy.app.domain.schedule.Schedule;
 import tues.sipy.app.domain.validation.InputError;
+import tues.sipy.app.testing.FakeSipyCloud;
 import tues.sipy.app.testing.FixedClock;
 import tues.sipy.app.testing.QueuedDispatcher;
 import tues.sipy.app.testing.Result;
@@ -26,17 +24,17 @@ import java.util.List;
 
 public class ScheduleEditPresenterTest {
 
-    private static final String DEVICE = "SIPY-4F2A";
+    private static final String DEVICE = "device-1";
 
-    private final InMemorySession session = new InMemorySession();
     private final FixedClock clock = new FixedClock(at(2026, 6, 10, 6, 0));
-    private final FakeSipyCloud cloud = new FakeSipyCloud(session, clock, QueuedDispatcher.immediate());
+    private final FakeSipyCloud cloud = new FakeSipyCloud(QueuedDispatcher.immediate());
     private final FakeView view = new FakeView();
 
     @Before
     public void setUp() {
-        session.start("ana@sipy.bg");
-        DemoData.fill(cloud, "ana@sipy.bg", clock);
+        cloud.addSchedule(new Schedule(null, DEVICE, "Сутрин", 7 * 60, RepeatInterval.DAILY, 15, true, 0));
+        cloud.addSchedule(new Schedule(null, DEVICE, "Домати", 19 * 60 + 30, RepeatInterval.EVERY_2_DAYS, 10,
+                true, 0));
     }
 
     private List<Schedule> stored() {
@@ -76,19 +74,25 @@ public class ScheduleEditPresenterTest {
     }
 
     @Test
-    public void renaming_keepsACancelledRun_butNewTimesClearIt() {
+    public void existingSchedule_isLoaded_andUpdated() {
         String id = stored().get(0).requireId();
-        long run = at(2026, 6, 10, 7, 0);
-        cloud.setSkippedOccurrence(id, run, new Result<>());
-
-        open(id).onSaveClicked("Ново име");
-        assertEquals(run, stored().get(0).skippedOccurrence());
-
         ScheduleEditPresenter presenter = open(id);
-        assertEquals("Ново име", view.name);
+        assertEquals("Сутрин", view.name);
         presenter.onStartChosen(8 * 60);
         presenter.onSaveClicked("Ново име");
-        assertEquals(Schedule.NOT_SKIPPED, stored().get(0).skippedOccurrence());
+        assertTrue(view.closed);
+        assertEquals("Ново име", stored().get(0).name());
+        assertEquals(8 * 60, stored().get(0).startMinute());
+    }
+
+    @Test
+    public void rejectedSave_showsTheServerMessage_andStaysOpen() {
+        DataError rejected = DataError.withMessage(DataError.Kind.REJECTED, "duration_min must be 1-60");
+        cloud.failNext(rejected);
+        open(null).onSaveClicked("Рози");
+        assertEquals(rejected, view.message);
+        assertFalse(view.closed);
+        assertFalse(view.saving);
     }
 
     @Test
@@ -108,14 +112,16 @@ public class ScheduleEditPresenterTest {
         String name;
         InputError nameError;
         boolean closed;
+        boolean saving;
+        DataError message;
         DataError closeError;
 
         @Override public void setFormLoading(boolean loading) { }
         @Override public void showName(@NonNull String shown) { name = shown; }
         @Override public void showTiming(int start, @NonNull RepeatInterval interval, int duration) { }
         @Override public void showNameError(@Nullable InputError error) { nameError = error; }
-        @Override public void setSaving(boolean saving) { }
-        @Override public void showMessage(@NonNull DataError error) { }
+        @Override public void setSaving(boolean value) { saving = value; }
+        @Override public void showMessage(@NonNull DataError error) { message = error; }
         @Override public void close() { closed = true; }
         @Override public void closeWithError(@NonNull DataError error) { closeError = error; }
     }

@@ -104,7 +104,7 @@ public final class ScheduleEditPresenter extends BasePresenter<ScheduleEditView>
             return;
         }
         setSaving(true);
-        editing.deleteSchedule(scheduleId, closeWhenDone());
+        editing.deleteSchedule(deviceId, scheduleId, closeWhenDone());
     }
 
     private Schedule build(String name) {
@@ -112,14 +112,12 @@ public final class ScheduleEditPresenter extends BasePresenter<ScheduleEditView>
                 && original.interval() == interval;
         long anchor = sameTiming ? original.anchorDay()
                 : new ScheduleTimes(clock.timeZone()).anchorFor(startMinute, interval, clock.nowMillis());
-        long skipped = sameTiming ? original.skippedOccurrence() : Schedule.NOT_SKIPPED;
         boolean enabled = original == null || original.enabled();
-        return new Schedule(scheduleId, deviceId, name, startMinute, interval, durationMinutes,
-                enabled, anchor, skipped);
+        return new Schedule(scheduleId, deviceId, name, startMinute, interval, durationMinutes, enabled, anchor);
     }
 
     private void load(String id) {
-        source.getSchedule(id, new DataCallback<Schedule>() {
+        source.getSchedule(deviceId, id, new DataCallback<Schedule>() {
             @Override
             public void onSuccess(@Nullable Schedule loaded) {
                 if (loaded == null) {

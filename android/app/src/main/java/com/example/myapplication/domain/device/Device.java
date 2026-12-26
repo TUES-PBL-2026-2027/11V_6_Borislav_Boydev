@@ -1,24 +1,39 @@
 package tues.sipy.app.domain.device;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import tues.sipy.app.domain.climate.ClimateReading;
 
 public final class Device {
 
-    private static final long ONLINE_WINDOW_MS = 10 * 60_000L;
+    public static final long NEVER_SEEN = 0L;
+
+    private static final long ONLINE_WINDOW_MS = 40 * 60_000L;
 
     private final String id;
+    private final String codename;
     private final String name;
     private final long lastSeenAt;
+    @Nullable private final ClimateReading latest;
 
-    public Device(@NonNull String id, @NonNull String name, long lastSeenAt) {
+    public Device(@NonNull String id, @NonNull String codename, @NonNull String name, long lastSeenAt,
+                  @Nullable ClimateReading latest) {
         this.id = id;
+        this.codename = codename;
         this.name = name;
         this.lastSeenAt = lastSeenAt;
+        this.latest = latest;
     }
 
     @NonNull
     public String id() {
         return id;
+    }
+
+    @NonNull
+    public String codename() {
+        return codename;
     }
 
     @NonNull
@@ -30,12 +45,12 @@ public final class Device {
         return lastSeenAt;
     }
 
-    public boolean isOnline(long now) {
-        return now - lastSeenAt <= ONLINE_WINDOW_MS;
+    @Nullable
+    public ClimateReading latest() {
+        return latest;
     }
 
-    @NonNull
-    public Device withName(@NonNull String newName) {
-        return new Device(id, newName, lastSeenAt);
+    public boolean isOnline(long now) {
+        return lastSeenAt != NEVER_SEEN && now - lastSeenAt <= ONLINE_WINDOW_MS;
     }
 }

@@ -70,6 +70,11 @@ public abstract class DeviceTabPresenter<V extends DeviceTabView, C> extends Bas
         refresh();
     }
 
+    @Nullable
+    protected final Device selectedDevice() {
+        return selection == null ? null : selection.selected();
+    }
+
     protected final <T> DataCallback<T> afterChange(@NonNull Runnable whenDone) {
         latestRequest++;
         return new DataCallback<T>() {

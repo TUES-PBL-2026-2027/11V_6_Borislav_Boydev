@@ -1,7 +1,6 @@
 package tues.sipy.app.auth.validation;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -18,12 +17,7 @@ public class EmailPasswordValidatorTest {
         assertEquals(ValidationError.INVALID_EMAIL, validator.validateSignIn("ana@sipy", "x").email());
     }
     @Test
-    public void signUp_requiresMinimumLengthAndMatchingConfirmation() {
-        ValidationResult shortPw = validator.validateSignUp("ana@sipy.bg", "short", "short");
-        assertEquals(ValidationError.PASSWORD_TOO_SHORT, shortPw.password());
-        ValidationResult mismatch = validator.validateSignUp("ana@sipy.bg", "longenough", "longenougH");
-        assertNull(mismatch.password());
-        assertEquals(ValidationError.PASSWORDS_DONT_MATCH, mismatch.confirmation());
-        assertTrue(validator.validateSignUp("ana@sipy.bg", "longenough", "longenough").isValid());
+    public void signIn_requiresAPassword() {
+        assertEquals(ValidationError.REQUIRED, validator.validateSignIn("ana@sipy.bg", "").password());
     }
 }

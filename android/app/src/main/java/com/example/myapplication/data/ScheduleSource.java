@@ -10,5 +10,5 @@ public interface ScheduleSource {
 
     void getSchedules(@NonNull String deviceId, @NonNull DataCallback<List<Schedule>> callback);
 
-    void getSchedule(@NonNull String scheduleId, @NonNull DataCallback<Schedule> callback);
+    void getSchedule(@NonNull String deviceId, @NonNull String scheduleId, @NonNull DataCallback<Schedule> callback);
 }

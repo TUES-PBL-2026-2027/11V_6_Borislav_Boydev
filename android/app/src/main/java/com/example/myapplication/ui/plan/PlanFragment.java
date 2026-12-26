@@ -93,7 +93,7 @@ public final class PlanFragment extends DeviceTabFragment<PlanView> implements P
         if (next == null) {
             return getString(R.string.schedule_off);
         }
-        return getString(next.skipped() ? R.string.schedule_next_cancelled : R.string.schedule_next,
+        return getString(R.string.schedule_next,
                 texts.dayAndTime(next.startsAt()));
     }
 }

@@ -1,0 +1,3 @@
+sipy.apiUrl=https://0odmv6h45l.execute-api.us-east-1.amazonaws.com/prod
+sipy.cognitoUrl=https://cognito-idp.us-east-1.amazonaws.com/
+sipy.cognitoClientId=7jb158g54k4p975f141s60e6jk

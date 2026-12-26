@@ -7,15 +7,13 @@ import androidx.annotation.NonNull;
 public final class MainThreadDispatcher implements ResultDispatcher {
 
     private final Handler mainHandler;
-    private final long delayMs;
 
-    public MainThreadDispatcher(@NonNull Handler mainHandler, long delayMs) {
+    public MainThreadDispatcher(@NonNull Handler mainHandler) {
         this.mainHandler = mainHandler;
-        this.delayMs = delayMs;
     }
 
     @Override
     public void dispatch(@NonNull Runnable result) {
-        mainHandler.postDelayed(result, delayMs);
+        mainHandler.post(result);
     }
 }

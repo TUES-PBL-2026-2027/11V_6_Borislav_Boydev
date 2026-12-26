@@ -8,9 +8,9 @@ public interface ScheduleEditing {
 
     void saveSchedule(@NonNull Schedule schedule, @NonNull DataCallback<Schedule> callback);
 
-    void deleteSchedule(@NonNull String scheduleId, @NonNull DataCallback<Void> callback);
+    void deleteSchedule(@NonNull String deviceId, @NonNull String scheduleId, @NonNull DataCallback<Void> callback);
 
-    void setEnabled(@NonNull String scheduleId, boolean enabled, @NonNull DataCallback<Schedule> callback);
+    void setEnabled(@NonNull Schedule schedule, boolean enabled, @NonNull DataCallback<Schedule> callback);
 
-    void setSkippedOccurrence(@NonNull String scheduleId, long occurrence, @NonNull DataCallback<Schedule> callback);
+    void skipNextWatering(@NonNull String deviceId, @NonNull DataCallback<Void> callback);
 }

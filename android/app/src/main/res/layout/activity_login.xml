@@ -75,24 +75,6 @@
                 android:inputType="textPassword"
                 android:textSize="16sp" />
         </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/confirm_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:hint="@string/login_password_confirm"
-            android:visibility="gone"
-            app:endIconMode="password_toggle"
-            tools:visibility="visible">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/confirm_input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autofillHints="newPassword"
-                android:imeOptions="actionDone"
-                android:inputType="textPassword"
-                android:textSize="16sp" />
-        </com.google.android.material.textfield.TextInputLayout>
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -103,26 +85,5 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/login_action_sign_in" />
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-            <TextView
-                android:id="@+id/switch_mode_hint"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="2dp"
-                android:labelFor="@+id/switch_mode_button"
-                android:text="@string/login_hint_no_account"
-                android:textColor="@color/sipy_text_muted"
-                android:textSize="14sp" />
-            <tues.sipy.app.ui.button.SipyTextButton
-                android:id="@+id/switch_mode_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/login_action_sign_up" />
-        </LinearLayout>
     </LinearLayout>
 </ScrollView>

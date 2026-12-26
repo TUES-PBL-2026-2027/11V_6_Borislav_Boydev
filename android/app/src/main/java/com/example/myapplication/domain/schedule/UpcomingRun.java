@@ -35,8 +35,4 @@ public final class UpcomingRun {
     public long startsAt() {
         return startsAt;
     }
-
-    public boolean skipped() {
-        return schedule.skippedOccurrence() == startsAt;
-    }
 }

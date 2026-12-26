@@ -2,7 +2,8 @@ package tues.sipy.app.auth;
 
 public enum AuthFailure {
     INVALID_CREDENTIALS,
-    ACCOUNT_EXISTS,
+    NOT_CONFIRMED,
+    TOO_MANY_ATTEMPTS,
     NETWORK,
     UNKNOWN
 }

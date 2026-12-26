@@ -86,13 +86,6 @@
                 android:gravity="center"
                 android:text="@string/devices_empty_text"
                 android:textAppearance="@style/TextAppearance.Sipy.Body" />
-
-            <tues.sipy.app.ui.button.SipyPrimaryButton
-                android:id="@+id/add_device_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/device_add" />
         </LinearLayout>
 
         <LinearLayout

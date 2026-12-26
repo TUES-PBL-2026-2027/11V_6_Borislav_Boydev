@@ -5,6 +5,7 @@ import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 
@@ -12,6 +13,7 @@ import tues.sipy.app.AppContainer;
 import tues.sipy.app.R;
 import tues.sipy.app.domain.climate.ClimateHistory;
 import tues.sipy.app.domain.climate.ClimateReading;
+import tues.sipy.app.domain.climate.ClimateStats;
 import tues.sipy.app.ui.common.PresenterHolder;
 import tues.sipy.app.ui.common.Texts;
 import tues.sipy.app.ui.device.DeviceTabFragment;
@@ -74,20 +76,32 @@ public final class ClimateFragment extends DeviceTabFragment<ClimateView> implem
             humidities[i] = readings.get(i).humidity();
         }
         showCard(temperatureCard, R.string.climate_temperature, R.color.sipy_heat, times, temperatures,
+                statsOr(history.temperature(), temperatures),
                 value -> getString(R.string.value_temperature, Texts.decimal(value, 1)));
         showCard(humidityCard, R.string.climate_humidity, R.color.sipy_water, times, humidities,
+                statsOr(history.humidity(), humidities),
                 value -> getString(R.string.value_humidity, Texts.decimal(value, 0)));
     }
 
-    private void showCard(View card, @StringRes int label, @ColorRes int color, long[] times, double[] values,
-                          LineChartView.ValueFormat format) {
+    private static ClimateStats statsOr(@Nullable ClimateStats fromServer, double[] values) {
+        if (fromServer != null) {
+            return fromServer;
+        }
         double min = values[0];
         double max = values[0];
+        double sum = 0;
         for (double value : values) {
             min = Math.min(min, value);
             max = Math.max(max, value);
+            sum += value;
         }
-        String range = getString(R.string.climate_range, format.format(min), format.format(max));
+        return new ClimateStats(min, sum / values.length, max);
+    }
+
+    private void showCard(View card, @StringRes int label, @ColorRes int color, long[] times, double[] values,
+                          ClimateStats stats, LineChartView.ValueFormat format) {
+        String range = getString(R.string.climate_range, format.format(stats.min()),
+                format.format(stats.average()), format.format(stats.max()));
         ((TextView) card.findViewById(R.id.chart_label)).setText(label);
         ((TextView) card.findViewById(R.id.chart_value)).setText(format.format(values[values.length - 1]));
         ((TextView) card.findViewById(R.id.chart_range)).setText(range);

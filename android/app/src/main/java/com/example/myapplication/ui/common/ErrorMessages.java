@@ -7,7 +7,6 @@ import androidx.annotation.Nullable;
 
 import tues.sipy.app.R;
 import tues.sipy.app.auth.AuthFailure;
-import tues.sipy.app.auth.validation.EmailPasswordValidator;
 import tues.sipy.app.auth.validation.ValidationError;
 import tues.sipy.app.data.DataError;
 import tues.sipy.app.domain.validation.InputError;
@@ -23,17 +22,16 @@ public final class ErrorMessages {
 
     @NonNull
     public String of(@NonNull DataError error) {
-        switch (error) {
+        if (error.message() != null) {
+            return error.message();
+        }
+        switch (error.kind()) {
             case NETWORK:
                 return context.getString(R.string.error_network);
             case NOT_SIGNED_IN:
                 return context.getString(R.string.error_not_signed_in);
             case NOT_FOUND:
                 return context.getString(R.string.error_not_found);
-            case INVALID_DEVICE_CODE:
-                return context.getString(R.string.error_invalid_device_code);
-            case DEVICE_ALREADY_CLAIMED:
-                return context.getString(R.string.error_device_already_claimed);
             default:
                 return context.getString(R.string.error_unknown);
         }
@@ -44,8 +42,10 @@ public final class ErrorMessages {
         switch (failure) {
             case INVALID_CREDENTIALS:
                 return context.getString(R.string.auth_error_invalid_credentials);
-            case ACCOUNT_EXISTS:
-                return context.getString(R.string.auth_error_account_exists);
+            case NOT_CONFIRMED:
+                return context.getString(R.string.auth_error_not_confirmed);
+            case TOO_MANY_ATTEMPTS:
+                return context.getString(R.string.auth_error_too_many_attempts);
             case NETWORK:
                 return context.getString(R.string.error_network);
             default:
@@ -63,11 +63,6 @@ public final class ErrorMessages {
                 return context.getString(R.string.error_required);
             case INVALID_EMAIL:
                 return context.getString(R.string.error_invalid_email);
-            case PASSWORD_TOO_SHORT:
-                return context.getString(R.string.error_password_too_short,
-                        EmailPasswordValidator.MIN_PASSWORD_LENGTH);
-            case PASSWORDS_DONT_MATCH:
-                return context.getString(R.string.error_passwords_mismatch);
             default:
                 throw new IllegalArgumentException("Unhandled " + error);
         }

@@ -87,52 +87,21 @@
                     android:textAppearance="@style/TextAppearance.Sipy.Label" />
 
                 <TextView
-                    android:id="@+id/device_id"
+                    android:id="@+id/device_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textAppearance="@style/TextAppearance.Sipy.Body" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/name_layout"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/device_id"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:hint="@string/device_name">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/name_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:imeOptions="actionDone"
-                        android:inputType="textCapSentences"
-                        android:textSize="16sp" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <tues.sipy.app.ui.button.SipyPrimaryButton
-                    android:id="@+id/rename_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/action_save" />
-
-                <tues.sipy.app.ui.button.SipyTextButton
-                    android:id="@+id/remove_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@color/sipy_error"
-                    android:text="@string/device_remove" />
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/sipy_text_muted"
+                    android:textAppearance="@style/TextAppearance.Sipy.Body" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <tues.sipy.app.ui.button.SipyOutlinedButton
-            android:id="@+id/add_device_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:icon="@drawable/ic_plus"
-            android:text="@string/device_add" />
 
         <Space
             android:layout_width="match_parent"

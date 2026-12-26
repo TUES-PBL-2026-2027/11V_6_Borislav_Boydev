@@ -1,11 +1,27 @@
 # Sipy — Android app
 
-The Android app for Sipy: sign in, add your Sipy devices, and plan when they water.
+The Android app for Sipy: sign in with your Sipy account, see your devices, their climate readings, and plan when they water. It talks to the Sipy AWS backend (Cognito for sign-in, API Gateway for data).
 
 ## Requirements
 
-- Android Studio (recent version) with JDK 11 or newer
+- Android Studio (recent version) with JDK 17 or newer (the one bundled with Android Studio works)
 - Android SDK 36 (compile/target), runs on Android 7.0+ (minSdk 24)
+
+## Configuration
+
+The backend addresses are read from `local.properties` (git-ignored) and exposed as `BuildConfig` fields. Copy the example and keep the `sdk.dir` line Android Studio adds:
+
+```sh
+cp local.properties.example local.properties
+```
+
+| Key | BuildConfig field | Value |
+|---|---|---|
+| `sipy.apiUrl` | `API_URL` | API Gateway base URL, ending in `/prod` |
+| `sipy.cognitoUrl` | `COGNITO_URL` | `https://cognito-idp.<region>.amazonaws.com/` |
+| `sipy.cognitoClientId` | `COGNITO_CLIENT_ID` | Cognito app client ID (public client, `USER_PASSWORD_AUTH`) |
+
+Sync Gradle after changing them.
 
 ## Build and run
 
@@ -19,55 +35,41 @@ Open the `android/` folder in Android Studio and press **Run**, or from the comm
 
 On Windows use `gradlew.bat` instead of `./gradlew`.
 
-### Demo account
-
-There is no backend yet, so accounts, devices and schedules live in an in-memory fake. **Everything
-resets when the app is closed.** This account exists on every start, with one device and two schedules:
-
-- **Email:** `demo@sipy.bg`
-- **Password:** `sipy1234`
-
-You can also register a new account. To try adding a device, use one of these codes:
-`SIPY-9B1C-2D4E` or `SIPY-7H3J-5K8L`.
-
-Temperature and humidity are invented sample data. The app does not label them as such.
+Sign in with an existing Cognito user. The app has no sign-up screen; users are created in Cognito.
 
 ## Features
 
-| Screen | Status |
-|---|---|
-| Sign in / register | Done (against the fake service) |
-| Начало: device status, next watering, cancel it or bring it back | Done (fake data) |
-| План: create, edit, delete, turn schedules on and off | Done (fake data) |
-| Климат: temperature and humidity over 24 hours | Done (sample data) |
-| Add a device by its code, switch between devices | Done (fake data) |
-| Settings: rename or remove a device, sign out | Done (fake data) |
-| Real backend, saved data, connecting a device to Wi-Fi | Planned |
+| Screen | What it does | API |
+|---|---|---|
+| Sign in | Email and password | Cognito `InitiateAuth` (`USER_PASSWORD_AUTH`) |
+| Начало | Device status, latest reading, next watering, "skip next watering" | `GET /devices`, `GET /devices/{id}/schedules`, `POST /devices/{id}/skip-next` |
+| План | Create, edit, delete, turn schedules on and off | `POST` / `PUT` / `DELETE /devices/{id}/schedules…` |
+| Климат | Temperature and humidity over 24 hours with min / average / max | `GET /devices/{id}/climate?hours=24` |
+| Settings | Account, selected device, sign out | – |
+
+Server error messages (`{"error": "..."}`) are shown as they are. When the API answers 401, the token is cleared and the app returns to the sign-in screen.
 
 ## Code structure
 
-All code is in `app/src/main/java/com/example/myapplication/`:
+All code is in `app/src/main/java/com/example/myapplication/` (package `tues.sipy.app`):
 
 | Package | Purpose |
 |---|---|
 | `AppContainer` | The composition root: the only place that chooses concrete classes. Everything else gets interfaces through its constructor. |
-| `auth/` | Sign-in and sign-up (`AuthService`), the signed-in session, input validation |
+| `auth/` | `AuthService` and `CognitoAuthService`, `TokenStore` (SharedPreferences), the session, input validation |
 | `core/` | Small abstractions over time (`Clock`) and threads (`ResultDispatcher`) so logic can be tested |
-| `domain/` | Plain model classes (`Device`, `Schedule`, `ClimateReading`…) and `ScheduleTimes`, which works out when a schedule runs |
-| `data/` | Interfaces for devices, schedules and climate, and which device is selected |
-| `data/fake/` | `FakeSipyCloud` and `FakeClimateSource`, which stand in for the backend, and their demo data |
+| `domain/` | Plain model classes (`Device`, `Schedule`, `ClimateReading`, `ClimateStats`) and `ScheduleTimes`, which works out when a schedule runs |
+| `data/` | Source interfaces for devices, schedules and climate, and which device is selected |
+| `data/remote/` | OkHttp API client, `AuthInterceptor`, DTOs, the DTO → domain mapper and the remote sources |
 | `ui/` | Activities, fragments and presenters (MVP), plus shared buttons and helpers |
 
-Screens follow **MVP**: the Activity implements a `View` interface and passes user actions to a
-`Presenter`, which holds the logic and has no Android dependencies.
-
-### Moving to a real backend
-
-The fakes are built only in `AppContainer`. To switch to AWS, write Cognito and REST
-implementations of `AuthService`, `DeviceSource`, `ScheduleSource`, `ClimateSource`, etc., and build those in
-`AppContainer` instead. No screen needs to change.
+Screens follow **MVP**: the Activity implements a `View` interface and passes user actions to a `Presenter`, which holds the logic and has no Android dependencies. Network calls run on OkHttp's threads; results are posted back to the main thread by `MainThreadDispatcher`.
 
 ## Tests
 
-Unit tests are in `app/src/test/`. `FixedClock` and `QueuedDispatcher` in `testing/` let tests
-control time and run async callbacks on demand.
+Unit tests are in `app/src/test/` and run with `./gradlew test`:
+
+- `DtoMapperTest`: JSON → DTO → domain mapping, timestamps, schedule anchors
+- `AuthInterceptorTest`: adds the `Authorization` header, a 401 clears the token
+- `RemoteScheduleRepositoryTest`, `CognitoAuthServiceTest`: real HTTP against MockWebServer
+- Presenter tests (`HomePresenterTest`, `ScheduleEditPresenterTest`, `LoginPresenterTest`) with fake sources from `testing/`, including server errors

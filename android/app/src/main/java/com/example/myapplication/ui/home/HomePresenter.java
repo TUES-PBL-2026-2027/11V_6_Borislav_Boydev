@@ -11,6 +11,7 @@ import tues.sipy.app.data.DeviceSelector;
 import tues.sipy.app.data.ScheduleEditing;
 import tues.sipy.app.data.ScheduleSource;
 import tues.sipy.app.domain.climate.ClimateHistory;
+import tues.sipy.app.domain.climate.ClimateReading;
 import tues.sipy.app.domain.device.Device;
 import tues.sipy.app.domain.schedule.Schedule;
 import tues.sipy.app.domain.schedule.ScheduleTimes;
@@ -36,6 +37,7 @@ public final class HomePresenter extends DeviceTabPresenter<HomeView, HomePresen
     private final ClimateSource climate;
     private final Clock clock;
     private boolean changing;
+    private long skippedRun = ScheduleTimes.NEVER;
 
     public HomePresenter(@NonNull DeviceSelector selector, @NonNull ScheduleSource schedules,
                          @NonNull ScheduleEditing editing, @NonNull ClimateSource climate, @NonNull Clock clock) {
@@ -83,16 +85,36 @@ public final class HomePresenter extends DeviceTabPresenter<HomeView, HomePresen
             }
         }
         UpcomingRun next = UpcomingRun.earliest(content.schedules, times, now);
-        view.showHome(new HomeState(device.isOnline(now), wateringUntil, next, content.climate, changing));
+        boolean nextSkipped = next != null && next.startsAt() == skippedRun;
+        view.showHome(new HomeState(device.isOnline(now), wateringUntil, next, nextSkipped,
+                latestReading(device, content.climate), changing));
+    }
+
+    @Nullable
+    private static ClimateReading latestReading(Device device, ClimateHistory climate) {
+        ClimateReading fromHistory = climate.latest();
+        return fromHistory != null ? fromHistory : device.latest();
     }
 
     public void onSkipClicked(@NonNull UpcomingRun run) {
-        if (changing) {
+        Device device = selectedDevice();
+        if (changing || device == null || run.startsAt() == skippedRun) {
             return;
         }
         changing = true;
         render();
-        long occurrence = run.skipped() ? Schedule.NOT_SKIPPED : run.startsAt();
-        editing.setSkippedOccurrence(run.schedule().requireId(), occurrence, afterChange(() -> changing = false));
+        DataCallback<Void> finish = afterChange(() -> changing = false);
+        editing.skipNextWatering(device.id(), new DataCallback<Void>() {
+            @Override
+            public void onSuccess(@Nullable Void nothing) {
+                skippedRun = run.startsAt();
+                finish.onSuccess(nothing);
+            }
+
+            @Override
+            public void onError(@NonNull DataError error) {
+                finish.onError(error);
+            }
+        });
     }
 }

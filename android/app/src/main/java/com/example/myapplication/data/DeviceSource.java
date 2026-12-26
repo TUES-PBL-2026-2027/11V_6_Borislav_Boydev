@@ -9,6 +9,4 @@ import java.util.List;
 public interface DeviceSource {
 
     void getDevices(@NonNull DataCallback<List<Device>> callback);
-
-    void getDevice(@NonNull String deviceId, @NonNull DataCallback<Device> callback);
 }

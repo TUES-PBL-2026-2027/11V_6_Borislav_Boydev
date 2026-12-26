@@ -24,7 +24,7 @@ public class ScheduleTimesTest {
 
     private Schedule schedule(int startMinute, RepeatInterval interval, long anchorAt) {
         return new Schedule("s", "SIPY-4F2A", "Test", startMinute, interval, 10, true,
-                times.epochDay(anchorAt), Schedule.NOT_SKIPPED);
+                times.epochDay(anchorAt));
     }
 
     @Test
@@ -72,14 +72,13 @@ public class ScheduleTimesTest {
     }
 
     @Test
-    public void currentRun_coversTheDuration_unlessSkipped() {
+    public void currentRun_coversTheDuration() {
         Schedule daily = schedule(7 * 60, RepeatInterval.DAILY, at(2026, 6, 1, 0, 0));
         long run = at(2026, 6, 10, 7, 0);
         assertEquals(ScheduleTimes.NEVER, times.currentRun(daily, at(2026, 6, 10, 6, 59)));
         assertEquals(run, times.currentRun(daily, run));
         assertEquals(run, times.currentRun(daily, at(2026, 6, 10, 7, 9)));
         assertEquals(ScheduleTimes.NEVER, times.currentRun(daily, at(2026, 6, 10, 7, 10)));
-        assertEquals(ScheduleTimes.NEVER, times.currentRun(daily.withSkippedOccurrence(run), run));
     }
 
     @Test
@@ -92,14 +91,13 @@ public class ScheduleTimesTest {
     }
 
     @Test
-    public void earliest_picksTheSoonest_evenIfSkipped() {
+    public void earliest_picksTheSoonest() {
         long now = at(2026, 6, 10, 10, 0);
         Schedule evening = schedule(19 * 60, RepeatInterval.DAILY, now);
-        Schedule noon = schedule(12 * 60, RepeatInterval.DAILY, now)
-                .withSkippedOccurrence(at(2026, 6, 10, 12, 0));
+        Schedule noon = schedule(12 * 60, RepeatInterval.DAILY, now);
         UpcomingRun next = UpcomingRun.earliest(Arrays.asList(evening, noon), times, now);
         assertEquals(at(2026, 6, 10, 12, 0), next.startsAt());
-        assertTrue(next.skipped());
+        assertEquals(noon, next.schedule());
         assertNull(UpcomingRun.earliest(Collections.emptyList(), times, now));
     }
 

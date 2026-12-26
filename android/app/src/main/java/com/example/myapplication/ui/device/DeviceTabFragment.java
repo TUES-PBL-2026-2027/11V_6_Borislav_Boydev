@@ -75,7 +75,6 @@ public abstract class DeviceTabFragment<V extends DeviceTabView> extends Fragmen
         content = view.findViewById(R.id.tab_scroll);
         view.findViewById(R.id.settings_button).setOnClickListener(DebouncedClickListener.wrap(
                 v -> startActivity(new Intent(requireContext(), SettingsActivity.class))));
-        view.findViewById(R.id.add_device_button).setOnClickListener(DebouncedClickListener.wrap(v -> addDevice()));
         view.findViewById(R.id.retry_button).setOnClickListener(v -> presenter.refresh());
         bindContent(content);
         presenter = createPresenter(AppContainer.from(requireContext()));
@@ -132,7 +131,7 @@ public abstract class DeviceTabFragment<V extends DeviceTabView> extends Fragmen
         devicePicker.setText(device.name());
         devicePicker.setContentDescription(getString(R.string.device_picker_description, device.name()));
         devicePicker.setOnClickListener(DebouncedClickListener.wrap(v ->
-                DeviceSheet.show(requireContext(), selection, presenter::onDeviceChosen, this::addDevice)));
+                DeviceSheet.show(requireContext(), selection, presenter::onDeviceChosen)));
     }
 
     @Override
@@ -142,10 +141,6 @@ public abstract class DeviceTabFragment<V extends DeviceTabView> extends Fragmen
 
     protected final void showContentArea() {
         showOnly(content);
-    }
-
-    private void addDevice() {
-        startActivity(new Intent(requireContext(), AddDeviceActivity.class));
     }
 
     private void showOnly(View shown) {

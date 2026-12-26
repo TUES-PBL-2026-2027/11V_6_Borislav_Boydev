@@ -37,7 +37,7 @@ public final class ScheduleTimes {
 
     public long currentRun(@NonNull Schedule schedule, long now) {
         long run = nextRun(schedule, now - schedule.durationMinutes() * MILLIS_PER_MINUTE);
-        return run != NEVER && run <= now && run != schedule.skippedOccurrence() ? run : NEVER;
+        return run != NEVER && run <= now ? run : NEVER;
     }
 
     public static long endOf(@NonNull Schedule schedule, long run) {

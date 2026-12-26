@@ -52,6 +52,6 @@ public final class PlanPresenter extends DeviceTabPresenter<PlanView, List<Sched
     }
 
     public void onEnabledChanged(@NonNull Schedule schedule, boolean enabled) {
-        editing.setEnabled(schedule.requireId(), enabled, afterChange(() -> { }));
+        editing.setEnabled(schedule, enabled, afterChange(() -> { }));
     }
 }

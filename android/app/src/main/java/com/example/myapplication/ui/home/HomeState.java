@@ -1,9 +1,8 @@
 package tues.sipy.app.ui.home;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import tues.sipy.app.domain.climate.ClimateHistory;
+import tues.sipy.app.domain.climate.ClimateReading;
 import tues.sipy.app.domain.schedule.ScheduleTimes;
 import tues.sipy.app.domain.schedule.UpcomingRun;
 
@@ -12,15 +11,17 @@ public final class HomeState {
     private final boolean online;
     private final long wateringUntil;
     @Nullable private final UpcomingRun next;
-    private final ClimateHistory climate;
+    private final boolean nextSkipped;
+    @Nullable private final ClimateReading latest;
     private final boolean changing;
 
-    public HomeState(boolean online, long wateringUntil, @Nullable UpcomingRun next,
-                     @NonNull ClimateHistory climate, boolean changing) {
+    public HomeState(boolean online, long wateringUntil, @Nullable UpcomingRun next, boolean nextSkipped,
+                     @Nullable ClimateReading latest, boolean changing) {
         this.online = online;
         this.wateringUntil = wateringUntil;
         this.next = next;
-        this.climate = climate;
+        this.nextSkipped = nextSkipped;
+        this.latest = latest;
         this.changing = changing;
     }
 
@@ -41,9 +42,13 @@ public final class HomeState {
         return next;
     }
 
-    @NonNull
-    public ClimateHistory climate() {
-        return climate;
+    public boolean nextSkipped() {
+        return nextSkipped;
+    }
+
+    @Nullable
+    public ClimateReading latest() {
+        return latest;
     }
 
     public boolean changing() {
