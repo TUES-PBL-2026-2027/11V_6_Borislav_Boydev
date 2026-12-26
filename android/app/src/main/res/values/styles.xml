@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Sipy.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/sipy_surface</item>
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.Title" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sipy_text</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.Value" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sipy_text_strong</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/sipy_text</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.Label" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/sipy_text_muted</item>
+    </style>
+
+    <style name="Widget.Sipy.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/sipy_nav</item>
+        <item name="itemIconTint">@color/sipy_nav_icon</item>
+        <item name="itemTextColor">@color/sipy_text</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Sipy.BottomNav.Indicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Sipy.NavLabel.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Sipy.NavLabel</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Sipy.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sipy_accent</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.Sipy.NavLabel.Active">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

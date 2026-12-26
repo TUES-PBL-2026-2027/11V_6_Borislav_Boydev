@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="sipyPrimaryButtonStyle" format="reference" />
+    <attr name="sipyOutlinedButtonStyle" format="reference" />
+    <attr name="sipyTextButtonStyle" format="reference" />
+    <attr name="sipyToggleButtonStyle" format="reference" />
+    <attr name="sipyIconButtonStyle" format="reference" />
+
+    <declare-styleable name="SipyToggleButton">
+        <attr name="sipyLabelOff" format="string" />
+        <attr name="sipyLabelOn" format="string" />
+    </declare-styleable>
+</resources>

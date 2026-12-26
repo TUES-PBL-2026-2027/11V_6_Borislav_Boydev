@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/climate_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/climate_empty"
+        android:textAppearance="@style/TextAppearance.Sipy.Body" />
+
+    <LinearLayout
+        android:id="@+id/climate_cards"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/temperature_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            layout="@layout/item_chart" />
+
+        <include
+            android:id="@+id/humidity_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            layout="@layout/item_chart" />
+    </LinearLayout>
+</LinearLayout>

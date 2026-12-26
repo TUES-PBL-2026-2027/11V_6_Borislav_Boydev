@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Sipy</string>
+
+    <string name="button_loading">Зарежда…</string>
+
+    <string name="error_required">Попълни полето</string>
+    <string name="error_invalid_email">Невалиден имейл</string>
+    <string name="error_password_too_short">Поне %1$d символа</string>
+    <string name="error_passwords_mismatch">Паролите не съвпадат</string>
+    <string name="error_too_long">До %1$d символа</string>
+    <string name="error_invalid_format">Невалиден формат</string>
+    <string name="error_network">Няма връзка. Опитай отново.</string>
+    <string name="error_not_signed_in">Влез отново в профила си.</string>
+    <string name="error_not_found">Не е намерено. Може да е изтрито.</string>
+    <string name="error_unknown">Нещо се обърка. Опитай отново.</string>
+    <string name="auth_error_invalid_credentials">Грешен имейл или парола</string>
+    <string name="auth_error_account_exists">Вече има профил с този имейл</string>
+
+    <string name="login_tagline">Интелигентна система за поливане</string>
+    <string name="login_email">Имейл</string>
+    <string name="login_password">Парола</string>
+    <string name="login_password_confirm">Повтори паролата</string>
+    <string name="login_action_sign_in">Вход</string>
+    <string name="login_action_sign_up">Регистрация</string>
+    <string name="login_hint_no_account">Нямаш профил?</string>
+    <string name="login_hint_has_account">Имаш профил?</string>
+
+    <string name="tab_home">Начало</string>
+    <string name="tab_plan">План</string>
+    <string name="tab_climate">Климат</string>
+
+    <string name="settings">Настройки</string>
+    <string name="action_back">Назад</string>
+    <string name="action_retry">Опитай отново</string>
+    <string name="action_choose">Избери</string>
+    <string name="action_save">Запази</string>
+    <string name="action_delete">Изтрий</string>
+    <string name="action_remove">Премахни</string>
+    <string name="two_parts" translatable="false">%1$s · %2$s</string>
+    <string name="value_temperature" translatable="false">%1$s°</string>
+    <string name="value_humidity" translatable="false">%1$s%%</string>
+    <string name="day_today">Днес</string>
+    <string name="day_tomorrow">Утре</string>
+    <string name="day_and_time" translatable="false">%1$s, %2$s</string>
+
+    <string name="device_picker_description">Устройство: %1$s. Смени устройството</string>
+    <string name="devices_title">Устройства</string>
+    <string name="devices_empty_title">Още нямаш устройства</string>
+    <string name="devices_empty_text">Добави своя Sipy, за да планираш поливането.</string>
+    <string name="device_add">Добави устройство</string>
+    <string name="device_add_text">Кодът е на стикера под устройството.</string>
+    <string name="device_code">Код на устройството</string>
+    <string name="device_code_example">Например SIPY-4F2A-7K3M</string>
+    <string name="device_name">Име</string>
+    <string name="action_add">Добави</string>
+    <string name="device_online">Онлайн</string>
+    <string name="device_offline">Няма връзка с устройството</string>
+    <string name="error_invalid_device_code">Няма устройство с този код</string>
+    <string name="error_device_already_claimed">Устройството вече е добавено в профил</string>
+
+    <string name="home_next">Следващо поливане</string>
+    <string name="home_watering_until">По график полива до %1$s</string>
+    <string name="home_nothing_planned">Няма планирано</string>
+    <string name="home_nothing_planned_hint">Добави или включи график в „План“.</string>
+    <string name="home_next_cancelled">Отказано · %1$s</string>
+    <string name="home_skip">Откажи</string>
+    <string name="home_unskip">Върни</string>
+
+    <string name="plan_empty">Това устройство още няма графици.</string>
+    <string name="schedule_new">Нов график</string>
+    <string name="schedule_off">Изключен</string>
+    <string name="schedule_next">Следващо: %1$s</string>
+    <string name="schedule_next_cancelled">Отказано: %1$s</string>
+    <string name="schedule_enabled_description">Включи график „%1$s“</string>
+    <string name="schedule_new_title">Нов график</string>
+    <string name="schedule_edit_title">График</string>
+    <string name="schedule_start">Начален час</string>
+    <string name="schedule_interval">Повторение</string>
+    <string name="schedule_interval_shorter">По-често</string>
+    <string name="schedule_interval_longer">По-рядко</string>
+    <string name="schedule_duration">Продължителност</string>
+    <string name="schedule_duration_shorter">По-кратко</string>
+    <string name="schedule_duration_longer">По-дълго</string>
+    <string name="schedule_delete">Изтрий графика</string>
+    <string name="schedule_delete_question">Да изтрия ли графика?</string>
+    <string name="schedule_delete_explanation">Поливанията по него ще спрат.</string>
+    <string name="interval_hourly">Всеки час</string>
+    <string name="interval_hours">На всеки %1$d часа</string>
+    <string name="interval_daily">Всеки ден</string>
+    <string name="interval_days">На всеки %1$d дни</string>
+    <string name="interval_weekly">Всяка седмица</string>
+    <string name="duration_minutes">%1$d мин</string>
+
+    <string name="climate_temperature">Температура</string>
+    <string name="climate_humidity">Влажност</string>
+    <string name="climate_range">Мин. %1$s · Макс. %2$s</string>
+    <string name="climate_empty">Още няма измервания.</string>
+    <string name="chart_description">%1$s за последните 24 часа. %2$s</string>
+
+    <string name="settings_account">Профил</string>
+    <string name="settings_device">Устройство</string>
+    <string name="sign_out">Изход</string>
+    <string name="device_remove">Премахни устройството</string>
+    <string name="device_remove_question">Да премахна ли устройството?</string>
+    <string name="device_remove_explanation">Графиците му ще бъдат изтрити. Можеш да го добавиш отново с кода от стикера.</string>
+    <string name="device_renamed">Името е запазено</string>
+</resources>

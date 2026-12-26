@@ -1,0 +1,22 @@
+package tues.sipy.app.ui.button;
+
+import android.content.Context;
+import android.util.AttributeSet;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import tues.sipy.app.R;
+import com.google.android.material.button.MaterialButton;
+
+public class SipyIconButton extends MaterialButton {
+    public SipyIconButton(@NonNull Context context) {
+        this(context, null);
+    }
+    public SipyIconButton(@NonNull Context context, @Nullable AttributeSet attrs) {
+        this(context, attrs, R.attr.sipyIconButtonStyle);
+    }
+    public SipyIconButton(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+}
