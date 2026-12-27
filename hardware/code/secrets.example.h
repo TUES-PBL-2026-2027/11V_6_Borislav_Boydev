@@ -2,7 +2,7 @@
 
 #define SECRET_SETUP_AP_PASSWORD "change-me-123"
 
-#define SECRET_AWS_IOT_ENDPOINT "xxxxxxxxxxxxxx-ats.iot.eu-central-1.amazonaws.com"
+#define SECRET_AWS_IOT_ENDPOINT "a1hnmxaax490yu-ats.iot.us-east-1.amazonaws.com"
 
 static const char SECRET_AWS_ROOT_CA[] = R"EOF(
 -----BEGIN CERTIFICATE-----

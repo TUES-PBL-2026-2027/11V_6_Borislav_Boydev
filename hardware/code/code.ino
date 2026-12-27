@@ -1,9 +1,9 @@
 #include "Config.h"
 #include "secrets.h"
+#include "AwsCloudClient.h"
 #include "BootButton.h"
 #include "ClimateSensor.h"
 #include "Clock.h"
-#include "CloudClient.h"
 #include "Device.h"
 #include "PumpController.h"
 #include "ScheduleStore.h"
@@ -19,11 +19,8 @@ WateringPlanner planner;
 WifiProvisioner wifi(config::SETUP_AP_NAME, SECRET_SETUP_AP_PASSWORD);
 SleepManager sleepManager(pump, bootButton.wakePin());
 MockClimateSensor sensor;
-#if SIPY_MOCK_SCHEDULES
-MockCloudClient cloud({{1, 0, 0, 1, 1, 0}});
-#else
-MockCloudClient cloud;
-#endif
+AwsCloudClient cloud(config::DEVICE_ID, SECRET_AWS_IOT_ENDPOINT, SECRET_AWS_ROOT_CA, SECRET_DEVICE_CERT,
+                     SECRET_DEVICE_PRIVATE_KEY, deviceClock);
 Device device(pump, bootButton, deviceClock, scheduleStore, planner, wifi, sleepManager, sensor, cloud);
 
 void setup() {

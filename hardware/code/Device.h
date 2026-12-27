@@ -9,6 +9,7 @@
 #include "Config.h"
 #include "PumpController.h"
 #include "ScheduleStore.h"
+#include "ShadowCommands.h"
 #include "SleepManager.h"
 #include "Types.h"
 #include "WateringPlanner.h"
@@ -95,6 +96,16 @@ class Device {
   friend class WateringState;
   friend class SleepingState;
 
+  void applyCloudUpdate(const CloudUpdate& update) {
+    if (!update.hasSchedules && !update.hasSkipToken) {
+      return;
+    }
+    for (const std::unique_ptr<ShadowCommand>& command : shadowCommandsFor(update, planner_, clock_.now())) {
+      command->apply(store_);
+    }
+    cloud_.reportState(store_.schedules(), store_.latestSkipToken());
+  }
+
   bool resetRequested() {
     if (!button_.wasHeld()) {
       return false;
@@ -153,16 +164,7 @@ inline DeviceState* SyncingState::run(Device& device) {
   if (device.reading_.valid) {
     device.cloud_.publishReading(device.reading_);
   }
-  CloudUpdate update = device.cloud_.syncShadow();
-  if (update.hasSchedules) {
-    device.store_.saveSchedules(
-        device.planner_.prepare(update.schedules, device.store_.schedules(), device.clock_.now()));
-    LOG("Saved %u schedules\n", static_cast<unsigned>(device.store_.schedules().size()));
-  }
-  if (update.hasSkipToken && update.skipToken > device.store_.latestSkipToken()) {
-    device.store_.saveLatestSkipToken(update.skipToken);
-    LOG("New skip token saved\n");
-  }
+  device.applyCloudUpdate(device.cloud_.syncShadow());
   return &device.watering_;
 }
 
@@ -214,6 +216,8 @@ inline DeviceState* WateringState::run(Device& device) {
 }
 
 inline DeviceState* SleepingState::run(Device& device) {
+  device.applyCloudUpdate(device.cloud_.takeDelta());
+  device.cloud_.disconnect();
   if (device.resetRequested()) {
     return &device.provisioning_;
   }

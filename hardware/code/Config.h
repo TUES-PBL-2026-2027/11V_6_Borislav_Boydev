@@ -11,7 +11,6 @@
 #define LOG(...)
 #endif
 
-#define SIPY_MOCK_SCHEDULES 0
 #define SIPY_MOCK_TEMPERATURE 0
 #define SIPY_MOCK_TEMPERATURE_C 0.5f
 
@@ -40,6 +39,13 @@ constexpr time_t EARLIEST_VALID_TIME = 1767225600;
 
 constexpr const char* PORTAL_TITLE = "Sipy";
 constexpr const char* STORAGE_NAMESPACE = "sipy";
+
+constexpr uint16_t MQTT_PORT = 8883;
+constexpr uint16_t MQTT_BUFFER_SIZE = 8192;
+constexpr uint16_t MQTT_KEEP_ALIVE_S = 1200;
+constexpr uint16_t MQTT_CONNECT_TIMEOUT_S = 10;
+constexpr uint32_t SHADOW_TIMEOUT_MS = 5000;
+constexpr uint32_t MQTT_DRAIN_MS = 500;
 
 constexpr uint32_t TELEMETRY_PERIOD_S = 30 * 60;
 constexpr uint32_t WAKE_BEFORE_WATERING_S = 30;
