@@ -20,7 +20,7 @@ final class DeviceSheet {
     }
 
     static void show(@NonNull Context context, @NonNull DeviceSelection selection,
-                     @NonNull Consumer<String> onChosen) {
+                     @NonNull Consumer<String> onChosen, @NonNull Runnable onAddDevice) {
         BottomSheetDialog sheet = new BottomSheetDialog(context);
         sheet.setContentView(R.layout.sheet_devices);
         ViewGroup list = sheet.findViewById(R.id.device_list);
@@ -37,6 +37,13 @@ final class DeviceSheet {
                 onChosen.accept(device.id());
             });
             list.addView(row);
+        }
+        View add = sheet.findViewById(R.id.add_device_button);
+        if (add != null) {
+            add.setOnClickListener(v -> {
+                sheet.dismiss();
+                onAddDevice.run();
+            });
         }
         sheet.show();
     }

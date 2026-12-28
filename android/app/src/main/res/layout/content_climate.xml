@@ -18,6 +18,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="@string/climate_last_day"
+            android:textAppearance="@style/TextAppearance.Sipy.Label" />
+
         <include
             android:id="@+id/temperature_card"
             android:layout_width="match_parent"

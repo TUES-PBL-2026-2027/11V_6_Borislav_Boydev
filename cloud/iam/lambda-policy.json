@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Database",
+      "Effect": "Allow",
+      "Action": "rds-data:ExecuteStatement",
+      "Resource": "arn:aws:rds:REGION:ACCOUNT_ID:cluster:sipy-db"
+    },
+    {
+      "Sid": "DatabaseSecret",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "PASTE_DB_SECRET_ARN_HERE"
+    },
+    {
+      "Sid": "DeviceShadow",
+      "Effect": "Allow",
+      "Action": [
+        "iot:UpdateThingShadow",
+        "iot:GetThingShadow"
+      ],
+      "Resource": "arn:aws:iot:REGION:ACCOUNT_ID:thing/*"
+    },
+    {
+      "Sid": "PushNotifications",
+      "Effect": "Allow",
+      "Action": [
+        "sns:CreatePlatformEndpoint",
+        "sns:SetEndpointAttributes",
+        "sns:Publish"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

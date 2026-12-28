@@ -20,9 +20,13 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import okhttp3.HttpUrl;
+
 public final class RemoteScheduleRepository implements ScheduleSource, ScheduleEditing {
 
     private static final String WATERINGS_LIMIT = "20";
+    private static final String SKIPS = "skips";
+    private static final String RUN_AT = "run_at";
 
     private final SipyApi api;
     private final Clock clock;
@@ -104,6 +108,27 @@ public final class RemoteScheduleRepository implements ScheduleSource, ScheduleE
     @Override
     public void skipNextWatering(@NonNull String deviceId, @NonNull DataCallback<Void> callback) {
         api.post(api.url("devices", deviceId, "skip-next").build(), null, json -> null, callback);
+    }
+
+    @Override
+    public void skipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback) {
+        JSONObject body;
+        try {
+            body = new JSONObject().put(RUN_AT, IsoTime.minuteUtc(runAt));
+        } catch (JSONException e) {
+            callback.onError(DataError.UNKNOWN);
+            return;
+        }
+        api.post(skipsUrl(schedule).build(), body, json -> null, callback);
+    }
+
+    @Override
+    public void undoSkipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback) {
+        api.delete(skipsUrl(schedule).addQueryParameter(RUN_AT, IsoTime.minuteUtc(runAt)).build(), callback);
+    }
+
+    private HttpUrl.Builder skipsUrl(Schedule schedule) {
+        return api.url("devices", schedule.deviceId(), "schedules", schedule.requireId(), SKIPS);
     }
 
     private void loadSchedules(String deviceId, List<WateringDto> waterings,

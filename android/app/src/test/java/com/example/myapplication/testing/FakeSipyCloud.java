@@ -13,15 +13,20 @@ import tues.sipy.app.domain.device.Device;
 import tues.sipy.app.domain.schedule.Schedule;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public final class FakeSipyCloud implements DeviceSource, ScheduleSource, ScheduleEditing {
 
     private final Map<String, Device> devices = new LinkedHashMap<>();
     private final Map<String, Schedule> schedules = new LinkedHashMap<>();
+    private final Map<String, Device> claimable = new LinkedHashMap<>();
     private final List<String> skipRequests = new ArrayList<>();
+    private final List<String> claimRequests = new ArrayList<>();
+    private final List<String> runSkipRequests = new ArrayList<>();
     private final ResultDispatcher dispatcher;
     @Nullable private DataError nextError;
     private int lastScheduleId;
@@ -42,6 +47,24 @@ public final class FakeSipyCloud implements DeviceSource, ScheduleSource, Schedu
         return stored;
     }
 
+    public void makeClaimable(@NonNull String code, @NonNull Device device) {
+        claimable.put(code, device);
+    }
+
+    @NonNull
+    public List<String> claimRequests() {
+        return claimRequests;
+    }
+
+    @NonNull
+    public List<String> runSkipRequests() {
+        return runSkipRequests;
+    }
+
+    public boolean hasDevice(@NonNull String deviceId) {
+        return devices.containsKey(deviceId);
+    }
+
     public void failNext(@NonNull DataError error) {
         nextError = error;
     }
@@ -54,6 +77,33 @@ public final class FakeSipyCloud implements DeviceSource, ScheduleSource, Schedu
     @Override
     public void getDevices(@NonNull DataCallback<List<Device>> callback) {
         respond(callback, new ArrayList<>(devices.values()));
+    }
+
+    @Override
+    public void claimDevice(@NonNull String code, @NonNull DataCallback<Device> callback) {
+        claimRequests.add(code);
+        if (takeError(callback)) {
+            return;
+        }
+        Device device = claimable.remove(code);
+        if (device == null) {
+            fail(callback, DataError.NOT_FOUND);
+            return;
+        }
+        devices.put(device.id(), device);
+        respond(callback, device);
+    }
+
+    @Override
+    public void removeDevice(@NonNull String deviceId, @NonNull DataCallback<Void> callback) {
+        if (takeError(callback)) {
+            return;
+        }
+        if (devices.remove(deviceId) == null) {
+            fail(callback, DataError.NOT_FOUND);
+            return;
+        }
+        respond(callback, null);
     }
 
     @Override
@@ -112,6 +162,38 @@ public final class FakeSipyCloud implements DeviceSource, ScheduleSource, Schedu
             return;
         }
         skipRequests.add(deviceId);
+        respond(callback, null);
+    }
+
+    @Override
+    public void skipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback) {
+        changeSkippedRun(schedule, runAt, true, callback);
+    }
+
+    @Override
+    public void undoSkipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback) {
+        changeSkippedRun(schedule, runAt, false, callback);
+    }
+
+    private void changeSkippedRun(Schedule schedule, long runAt, boolean skip, DataCallback<Void> callback) {
+        runSkipRequests.add((skip ? "skip " : "undo ") + schedule.requireId() + " " + runAt);
+        if (takeError(callback)) {
+            return;
+        }
+        Schedule stored = schedules.get(schedule.requireId());
+        if (stored == null) {
+            fail(callback, DataError.NOT_FOUND);
+            return;
+        }
+        Set<Long> skipped = new HashSet<>(stored.skippedRuns());
+        if (skip) {
+            skipped.add(runAt);
+        } else {
+            skipped.remove(runAt);
+        }
+        schedules.put(stored.requireId(), new Schedule(stored.id(), stored.deviceId(), stored.name(),
+                stored.startMinute(), stored.interval(), stored.durationMinutes(), stored.enabled(),
+                stored.anchorDay(), skipped));
         respond(callback, null);
     }
 

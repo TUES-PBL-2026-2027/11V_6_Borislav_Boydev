@@ -12,15 +12,17 @@ public final class HomeState {
     private final long wateringUntil;
     @Nullable private final UpcomingRun next;
     private final boolean nextSkipped;
+    private final boolean skipUndoable;
     @Nullable private final ClimateReading latest;
     private final boolean changing;
 
     public HomeState(boolean online, long wateringUntil, @Nullable UpcomingRun next, boolean nextSkipped,
-                     @Nullable ClimateReading latest, boolean changing) {
+                     boolean skipUndoable, @Nullable ClimateReading latest, boolean changing) {
         this.online = online;
         this.wateringUntil = wateringUntil;
         this.next = next;
         this.nextSkipped = nextSkipped;
+        this.skipUndoable = skipUndoable;
         this.latest = latest;
         this.changing = changing;
     }
@@ -44,6 +46,10 @@ public final class HomeState {
 
     public boolean nextSkipped() {
         return nextSkipped;
+    }
+
+    public boolean skipUndoable() {
+        return skipUndoable;
     }
 
     @Nullable

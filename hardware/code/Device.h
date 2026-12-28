@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <esp_sleep.h>
+#include <algorithm>
 #include "BootButton.h"
 #include "ClimateSensor.h"
 #include "Clock.h"
@@ -47,7 +48,8 @@ class WateringState : public DeviceState {
  private:
   static bool alreadyHandled(const Occurrence& o);
   static void markHandled(const Occurrence& o);
-  WateringStatus water(Device& device, const Schedule& schedule);
+  static bool takeSkippedRun(Device& device, const Occurrence& o);
+  WateringStatus water(Device& device, const Occurrence& occurrence);
 };
 
 class SleepingState : public DeviceState {
@@ -97,13 +99,13 @@ class Device {
   friend class SleepingState;
 
   void applyCloudUpdate(const CloudUpdate& update) {
-    if (!update.hasSchedules && !update.hasSkipToken) {
+    if (!update.hasSchedules && !update.hasSkipToken && !update.hasSkippedRuns) {
       return;
     }
     for (const std::unique_ptr<ShadowCommand>& command : shadowCommandsFor(update, planner_, clock_.now())) {
       command->apply(store_);
     }
-    cloud_.reportState(store_.schedules(), store_.latestSkipToken());
+    cloud_.reportState(store_.schedules(), store_.latestSkipToken(), store_.skippedRuns());
   }
 
   bool resetRequested() {
@@ -177,7 +179,26 @@ inline void WateringState::markHandled(const Occurrence& o) {
   lastHandledId = o.schedule->id;
 }
 
-inline WateringStatus WateringState::water(Device& device, const Schedule& schedule) {
+inline bool WateringState::takeSkippedRun(Device& device, const Occurrence& o) {
+  std::vector<SkippedRun> runs = device.store_.skippedRuns();
+  time_t window = static_cast<time_t>(config::WATERING_WINDOW_S);
+  auto match = std::find_if(runs.begin(), runs.end(), [&o, window](const SkippedRun& run) {
+    return run.scheduleId == o.schedule->id && run.runAt >= o.at - window && run.runAt <= o.at + window;
+  });
+  if (match == runs.end()) {
+    return false;
+  }
+  runs.erase(match);
+  device.store_.saveSkippedRuns(runs, device.clock_.now());
+  return true;
+}
+
+inline WateringStatus WateringState::water(Device& device, const Occurrence& occurrence) {
+  const Schedule& schedule = *occurrence.schedule;
+  if (takeSkippedRun(device, occurrence)) {
+    LOG("Watering %lu skipped: this run was skipped\n", static_cast<unsigned long>(schedule.id));
+    return WateringStatus::Skipped;
+  }
   uint64_t latestToken = device.store_.latestSkipToken();
   if (latestToken > device.store_.usedSkipToken()) {
     device.store_.saveUsedSkipToken(latestToken);
@@ -208,7 +229,7 @@ inline DeviceState* WateringState::run(Device& device) {
       delay(200);
     }
     time_t startedAt = device.clock_.now();
-    WateringStatus status = water(device, *occurrence.schedule);
+    WateringStatus status = water(device, occurrence);
     markHandled(occurrence);
     device.cloud_.publishWatering({occurrence.schedule->id, startedAt, occurrence.schedule->durationMin, status});
   }

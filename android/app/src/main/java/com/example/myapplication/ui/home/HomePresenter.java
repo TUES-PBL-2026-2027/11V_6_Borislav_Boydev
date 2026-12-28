@@ -85,8 +85,9 @@ public final class HomePresenter extends DeviceTabPresenter<HomeView, HomePresen
             }
         }
         UpcomingRun next = UpcomingRun.earliest(content.schedules, times, now);
-        boolean nextSkipped = next != null && next.startsAt() == skippedRun;
-        view.showHome(new HomeState(device.isOnline(now), wateringUntil, next, nextSkipped,
+        boolean skippedInPlan = next != null && next.schedule().isSkipped(next.startsAt());
+        boolean nextSkipped = skippedInPlan || (next != null && next.startsAt() == skippedRun);
+        view.showHome(new HomeState(device.isOnline(now), wateringUntil, next, nextSkipped, skippedInPlan,
                 latestReading(device, content.climate), changing));
     }
 
@@ -101,9 +102,18 @@ public final class HomePresenter extends DeviceTabPresenter<HomeView, HomePresen
         if (changing || device == null || run.startsAt() == skippedRun) {
             return;
         }
+        Schedule schedule = run.schedule();
         changing = true;
         render();
         DataCallback<Void> finish = afterChange(() -> changing = false);
+        if (schedule.isSkipped(run.startsAt())) {
+            editing.undoSkipRun(schedule, run.startsAt(), finish);
+            return;
+        }
+        if (schedule.interval().allowsSingleRunSkip()) {
+            editing.skipRun(schedule, run.startsAt(), finish);
+            return;
+        }
         editing.skipNextWatering(device.id(), new DataCallback<Void>() {
             @Override
             public void onSuccess(@Nullable Void nothing) {

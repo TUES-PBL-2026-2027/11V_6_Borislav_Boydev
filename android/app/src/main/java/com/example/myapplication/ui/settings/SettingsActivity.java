@@ -20,6 +20,7 @@ import tues.sipy.app.ui.common.PresenterHolder;
 import tues.sipy.app.ui.common.SignedIn;
 import tues.sipy.app.ui.common.WindowInsets;
 import tues.sipy.app.ui.login.LoginActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 public final class SettingsActivity extends AppCompatActivity implements SettingsView {
@@ -31,6 +32,7 @@ public final class SettingsActivity extends AppCompatActivity implements Setting
     private View deviceCard;
     private TextView deviceName;
     private TextView deviceCodename;
+    private View removeButton;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -48,12 +50,14 @@ public final class SettingsActivity extends AppCompatActivity implements Setting
         deviceCard = findViewById(R.id.device_card);
         deviceName = findViewById(R.id.device_name);
         deviceCodename = findViewById(R.id.device_id);
+        removeButton = findViewById(R.id.remove_device_button);
         SettingsPresenter shown = PresenterHolder.get(this, SettingsPresenter.class,
                 () -> AppContainer.from(this).newSettingsPresenter());
         presenter = shown;
         findViewById(R.id.back_button).setOnClickListener(v -> finish());
         signOut.setOnClickListener(DebouncedClickListener.wrap(
                 v -> shown.onSignOutClicked()));
+        removeButton.setOnClickListener(DebouncedClickListener.wrap(v -> shown.onRemoveClicked()));
         shown.attach(this);
     }
 
@@ -77,6 +81,30 @@ public final class SettingsActivity extends AppCompatActivity implements Setting
             deviceName.setText(device.name());
             deviceCodename.setText(device.codename());
         }
+    }
+
+    @Override
+    public void confirmRemove(@NonNull Device device) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.remove_device_question, device.name()))
+                .setMessage(R.string.remove_device_explanation)
+                .setNegativeButton(R.string.action_back, null)
+                .setPositiveButton(R.string.remove_device_action, (dialog, which) -> {
+                    if (presenter != null) {
+                        presenter.onRemoveConfirmed();
+                    }
+                })
+                .show();
+    }
+
+    @Override
+    public void setRemoving(boolean removing) {
+        removeButton.setEnabled(!removing);
+    }
+
+    @Override
+    public void showDeviceRemoved(@NonNull Device device) {
+        Snackbar.make(root, getString(R.string.remove_device_done, device.name()), Snackbar.LENGTH_LONG).show();
     }
 
     @Override

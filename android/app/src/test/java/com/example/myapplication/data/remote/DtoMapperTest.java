@@ -2,7 +2,9 @@ package tues.sipy.app.data.remote;
 
 import static tues.sipy.app.testing.TestTime.at;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import tues.sipy.app.data.remote.dto.ClimateDto;
 import tues.sipy.app.data.remote.dto.DeviceDto;
@@ -105,6 +107,25 @@ public class DtoMapperTest {
                 + "\"interval_hours\":5,\"duration_min\":5,\"enabled\":true}")), "d1", 0);
     }
 
+    @Test
+    public void skippedRuns_areMappedToRunTimes() throws Exception {
+        Schedule schedule = DtoMapper.toSchedule(ScheduleDto.from(new JSONObject("{\"id\":1,\"name\":\"Сутрин\","
+                + "\"start_time\":\"07:00\",\"interval_hours\":24,\"duration_min\":5,\"enabled\":true,"
+                + "\"skipped_runs\":[\"2026-06-11T04:00:00Z\",\"not a time\",\"2026-06-13T04:00:00Z\"]}")), "d1", 0);
+
+        assertEquals(2, schedule.skippedRuns().size());
+        assertTrue(schedule.isSkipped(at(2026, 6, 11, 7, 0)));
+        assertTrue(schedule.isSkipped(at(2026, 6, 13, 7, 0)));
+        assertFalse(schedule.isSkipped(at(2026, 6, 12, 7, 0)));
+    }
+
+    @Test
+    public void missingSkippedRuns_meansNone() throws Exception {
+        Schedule schedule = DtoMapper.toSchedule(ScheduleDto.from(new JSONObject("{\"id\":1,\"name\":\"Сутрин\","
+                + "\"start_time\":\"07:00\",\"interval_hours\":24,\"duration_min\":5}")), "d1", 0);
+        assertTrue(schedule.skippedRuns().isEmpty());
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void startTime_mustBeAValidClockTime() {
         DtoMapper.startMinuteOf("24:00");
@@ -112,7 +133,7 @@ public class DtoMapperTest {
 
     @Test
     public void multiDayAnchor_comesFromTheLastWatering() {
-        ScheduleDto everyTwoDays = new ScheduleDto("1", "Домати", "19:30", 48, 10, true);
+        ScheduleDto everyTwoDays = new ScheduleDto("1", "Домати", "19:30", 48, 10, true, Collections.emptyList());
         List<WateringDto> waterings = Arrays.asList(
                 new WateringDto("1", "2026-06-07T16:30:00Z", "done"),
                 new WateringDto("1", "2026-06-09T16:30:00Z", "skipped"),
@@ -124,7 +145,7 @@ public class DtoMapperTest {
 
     @Test
     public void multiDayAnchor_withoutHistory_isTheFirstStartFromNow() {
-        ScheduleDto everyTwoDays = new ScheduleDto("1", "Домати", "07:00", 48, 10, true);
+        ScheduleDto everyTwoDays = new ScheduleDto("1", "Домати", "07:00", 48, 10, true, Collections.emptyList());
         long now = at(2026, 6, 10, 10, 0);
         assertEquals(times.epochDay(now) + 1,
                 DtoMapper.anchorDayOf(everyTwoDays, Collections.emptyList(), times, now));
@@ -132,7 +153,7 @@ public class DtoMapperTest {
 
     @Test
     public void subDailySchedules_needNoAnchor() {
-        ScheduleDto hourly = new ScheduleDto("1", "Час", "00:00", 1, 1, true);
+        ScheduleDto hourly = new ScheduleDto("1", "Час", "00:00", 1, 1, true, Collections.emptyList());
         assertEquals(DtoMapper.ANCHOR_NONE,
                 DtoMapper.anchorDayOf(hourly, Collections.emptyList(), times, at(2026, 6, 10, 10, 0)));
     }

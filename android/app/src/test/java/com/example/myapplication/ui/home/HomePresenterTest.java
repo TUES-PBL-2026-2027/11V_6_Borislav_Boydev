@@ -21,6 +21,7 @@ import tues.sipy.app.testing.FakeSipyCloud;
 import tues.sipy.app.testing.FixedClock;
 import tues.sipy.app.testing.InMemorySelectedDevice;
 import tues.sipy.app.testing.QueuedDispatcher;
+import tues.sipy.app.testing.Result;
 import tues.sipy.app.testing.TestTime;
 
 import org.junit.Before;
@@ -86,14 +87,59 @@ public class HomePresenterTest {
     }
 
     @Test
-    public void skip_asksTheServer_andMarksTheNextRun() {
+    public void skip_storesASkipForTheNextRun_thatThePlanAlsoShows() {
         load();
+        String scheduleId = view.home.next().schedule().requireId();
+        long run = view.home.next().startsAt();
         presenter.onSkipClicked(view.home.next());
         assertTrue(view.home.changing());
         dispatcher.releaseAll();
-        assertEquals(Collections.singletonList(GARDEN), cloud.skipRequests());
+
+        assertEquals(Collections.singletonList("skip " + scheduleId + " " + run), cloud.runSkipRequests());
+        assertTrue(cloud.skipRequests().isEmpty());
         assertFalse(view.home.changing());
         assertTrue(view.home.nextSkipped());
+        assertTrue(view.home.skipUndoable());
+        assertTrue(view.home.next().schedule().isSkipped(run));
+    }
+
+    @Test
+    public void skippedNextRun_canBeUndoneFromHome() {
+        load();
+        presenter.onSkipClicked(view.home.next());
+        dispatcher.releaseAll();
+        String scheduleId = view.home.next().schedule().requireId();
+        long run = view.home.next().startsAt();
+
+        presenter.onSkipClicked(view.home.next());
+        dispatcher.releaseAll();
+
+        assertEquals("undo " + scheduleId + " " + run, cloud.runSkipRequests().get(1));
+        assertFalse(view.home.nextSkipped());
+    }
+
+    @Test
+    public void nextRunSkippedInThePlan_showsAsSkippedOnHome() {
+        load();
+        cloud.skipRun(view.home.next().schedule(), view.home.next().startsAt(), new Result<>());
+        load();
+
+        assertTrue(view.home.nextSkipped());
+        assertTrue(view.home.skipUndoable());
+    }
+
+    @Test
+    public void scheduleThatCannotSkipOneRun_fallsBackToSkipNext_withoutUndo() {
+        clock.set(at(2026, 6, 10, 8, 0));
+        load();
+        assertEquals(RepeatInterval.EVERY_2_DAYS, view.home.next().schedule().interval());
+
+        presenter.onSkipClicked(view.home.next());
+        dispatcher.releaseAll();
+        assertEquals(Collections.singletonList(GARDEN), cloud.skipRequests());
+        assertTrue(cloud.runSkipRequests().isEmpty());
+        assertTrue(view.home.nextSkipped());
+        assertFalse(view.home.skipUndoable());
 
         presenter.onSkipClicked(view.home.next());
         dispatcher.releaseAll();

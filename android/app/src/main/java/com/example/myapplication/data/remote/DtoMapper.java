@@ -20,8 +20,10 @@ import tues.sipy.app.domain.schedule.ScheduleTimes;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public final class DtoMapper {
 
@@ -60,13 +62,15 @@ public final class DtoMapper {
     @NonNull
     public static Schedule toSchedule(@NonNull ScheduleDto dto, @NonNull String deviceId, long anchorDay) {
         return new Schedule(dto.id, deviceId, dto.name, startMinuteOf(dto.startTime),
-                RepeatInterval.ofHours(dto.intervalHours), dto.durationMin, dto.enabled, anchorDay);
+                RepeatInterval.ofHours(dto.intervalHours), dto.durationMin, dto.enabled, anchorDay,
+                skippedRunsOf(dto.skippedRuns));
     }
 
     @NonNull
     public static ScheduleDto toDto(@NonNull Schedule schedule) {
         return new ScheduleDto(schedule.id(), schedule.name(), startTimeOf(schedule.startMinute()),
-                schedule.interval().hours(), schedule.durationMinutes(), schedule.enabled());
+                schedule.interval().hours(), schedule.durationMinutes(), schedule.enabled(),
+                Collections.emptyList());
     }
 
     public static long anchorDayOf(@NonNull ScheduleDto dto, @NonNull List<WateringDto> waterings,
@@ -100,6 +104,18 @@ public final class DtoMapper {
     @NonNull
     static String startTimeOf(int startMinute) {
         return String.format(Locale.ROOT, "%02d:%02d", startMinute / MINUTES_PER_HOUR, startMinute % MINUTES_PER_HOUR);
+    }
+
+    @NonNull
+    private static Set<Long> skippedRunsOf(@NonNull List<String> texts) {
+        Set<Long> runs = new HashSet<>();
+        for (String text : texts) {
+            try {
+                runs.add(IsoTime.parse(text));
+            } catch (IllegalArgumentException unreadable) {
+            }
+        }
+        return runs;
     }
 
     @Nullable

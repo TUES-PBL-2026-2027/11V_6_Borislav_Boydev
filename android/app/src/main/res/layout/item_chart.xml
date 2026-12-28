@@ -8,32 +8,77 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
 
-        <TextView
-            android:id="@+id/chart_label"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.Sipy.Label" />
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chart_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Sipy.Label" />
+
+            <TextView
+                android:id="@+id/chart_measured_at"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Sipy.Caption" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/chart_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textAppearance="@style/TextAppearance.Sipy.Value" />
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Sipy.Value.Large" />
 
         <tues.sipy.app.ui.climate.LineChartView
             android:id="@+id/chart"
             android:layout_width="match_parent"
-            android:layout_height="170dp"
-            android:layout_marginTop="12dp" />
+            android:layout_height="190dp"
+            android:layout_marginTop="8dp" />
 
-        <TextView
-            android:id="@+id/chart_range"
-            android:layout_width="wrap_content"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/sipy_grid" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textAppearance="@style/TextAppearance.Sipy.Label" />
+            android:layout_marginTop="12dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/stat_min"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                layout="@layout/item_chart_stat" />
+
+            <include
+                android:id="@+id/stat_average"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                layout="@layout/item_chart_stat" />
+
+            <include
+                android:id="@+id/stat_max"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                layout="@layout/item_chart_stat" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

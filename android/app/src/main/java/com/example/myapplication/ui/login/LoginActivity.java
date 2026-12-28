@@ -21,11 +21,15 @@ import tues.sipy.app.ui.common.KeyboardAvoidance;
 import tues.sipy.app.ui.common.Texts;
 import tues.sipy.app.ui.common.WindowInsets;
 import tues.sipy.app.ui.main.MainActivity;
+import tues.sipy.app.ui.signup.ConfirmSignUpActivity;
+import tues.sipy.app.ui.signup.SignUpActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 public final class LoginActivity extends AppCompatActivity implements LoginContract.View {
+
+    private static final String EXTRA_CONFIRMED_EMAIL = "confirmed_email";
 
     @Nullable private LoginContract.Presenter presenter;
     private ErrorMessages messages;
@@ -41,6 +45,11 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
     public static Intent fresh(@NonNull Context context) {
         return new Intent(context, LoginActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+    }
+
+    @NonNull
+    public static Intent afterConfirmation(@NonNull Context context, @NonNull String email) {
+        return fresh(context).putExtra(EXTRA_CONFIRMED_EMAIL, email);
     }
 
     @Override
@@ -59,7 +68,20 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
         presenter = AppContainer.from(this).newLoginPresenter();
         submitButton.setOnClickListener(DebouncedClickListener.wrap(v -> submit()));
         passwordInput.setOnEditorActionListener((v, actionId, event) -> submitFromKeyboard());
+        findViewById(R.id.sign_up_link).setOnClickListener(v -> startActivity(SignUpActivity.intent(this)));
         presenter.attach(this);
+        if (savedInstanceState == null) {
+            showConfirmedAccount(getIntent().getStringExtra(EXTRA_CONFIRMED_EMAIL));
+        }
+    }
+
+    private void showConfirmedAccount(@Nullable String email) {
+        if (email == null) {
+            return;
+        }
+        emailInput.setText(email);
+        passwordInput.requestFocus();
+        Snackbar.make(root, R.string.login_account_confirmed, Snackbar.LENGTH_LONG).show();
     }
 
     @Override
@@ -120,5 +142,10 @@ public final class LoginActivity extends AppCompatActivity implements LoginContr
     public void navigateAfterSignIn() {
         startActivity(MainActivity.fresh(this));
         finish();
+    }
+
+    @Override
+    public void navigateToConfirm(@NonNull String email) {
+        startActivity(ConfirmSignUpActivity.intent(this, email));
     }
 }

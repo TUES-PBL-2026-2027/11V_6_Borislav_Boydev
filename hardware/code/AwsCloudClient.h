@@ -15,8 +15,8 @@
 
 struct ShadowInbox {
   bool answered = false;
-  CloudUpdate fetched{false, {}, false, 0};
-  CloudUpdate delta{false, {}, false, 0};
+  CloudUpdate fetched;
+  CloudUpdate delta;
 };
 
 class ShadowAcceptedHandler : public TopicHandler {
@@ -26,7 +26,7 @@ class ShadowAcceptedHandler : public TopicHandler {
   void handle(const char* payload, size_t length) override {
     inbox_.answered = true;
     if (!CloudJson::parseShadowDocument(payload, length, inbox_.fetched)) {
-      inbox_.fetched = CloudUpdate{false, {}, false, 0};
+      inbox_.fetched = CloudUpdate{};
       LOG("Shadow document unreadable\n");
     }
   }
@@ -53,7 +53,7 @@ class ShadowDeltaHandler : public TopicHandler {
   explicit ShadowDeltaHandler(ShadowInbox& inbox) : inbox_(inbox) {}
 
   void handle(const char* payload, size_t length) override {
-    CloudUpdate change{false, {}, false, 0};
+    CloudUpdate change;
     if (!CloudJson::parseDelta(payload, length, change)) {
       LOG("Shadow delta unreadable\n");
       return;
@@ -65,6 +65,10 @@ class ShadowDeltaHandler : public TopicHandler {
     if (change.hasSkipToken) {
       inbox_.delta.hasSkipToken = true;
       inbox_.delta.skipToken = change.skipToken;
+    }
+    if (change.hasSkippedRuns) {
+      inbox_.delta.hasSkippedRuns = true;
+      inbox_.delta.skippedRuns = change.skippedRuns;
     }
     LOG("Shadow delta received\n");
   }
@@ -100,12 +104,12 @@ class AwsCloudClient : public CloudClient {
 
   CloudUpdate syncShadow() override {
     if (!ensureConnected()) {
-      return CloudUpdate{false, {}, false, 0};
+      return CloudUpdate{};
     }
     inbox_.answered = false;
-    inbox_.fetched = CloudUpdate{false, {}, false, 0};
+    inbox_.fetched = CloudUpdate{};
     if (!publish(shadowTopic_ + "/get", "")) {
-      return CloudUpdate{false, {}, false, 0};
+      return CloudUpdate{};
     }
     uint32_t start = millis();
     while (!inbox_.answered && mqtt_.connected() && millis() - start < config::SHADOW_TIMEOUT_MS) {
@@ -127,12 +131,13 @@ class AwsCloudClient : public CloudClient {
       delay(10);
     }
     CloudUpdate delta = inbox_.delta;
-    inbox_.delta = CloudUpdate{false, {}, false, 0};
+    inbox_.delta = CloudUpdate{};
     return delta;
   }
 
-  bool reportState(const std::vector<Schedule>& schedules, uint64_t skipToken) override {
-    return publish(shadowTopic_ + "/update", CloudJson::reported(schedules, skipToken));
+  bool reportState(const std::vector<Schedule>& schedules, uint64_t skipToken,
+                   const std::vector<SkippedRun>& skippedRuns) override {
+    return publish(shadowTopic_ + "/update", CloudJson::reported(schedules, skipToken, skippedRuns));
   }
 
   void disconnect() override {
@@ -155,7 +160,6 @@ class AwsCloudClient : public CloudClient {
     net_.setCACert(rootCa_);
     net_.setCertificate(certificate_);
     net_.setPrivateKey(privateKey_);
-    net_.setConnectionTimeout(config::MQTT_CONNECT_TIMEOUT_S * 1000UL);
     net_.setHandshakeTimeout(config::MQTT_CONNECT_TIMEOUT_S);
     mqtt_.setServer(endpoint_, config::MQTT_PORT);
     mqtt_.setBufferSize(config::MQTT_BUFFER_SIZE);

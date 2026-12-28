@@ -12,6 +12,7 @@ public final class SipyApplication extends Application {
     public void onCreate() {
         super.onCreate();
         container = new AppContainer(this);
+        container.alerts().createChannel();
     }
 
     @NonNull

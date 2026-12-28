@@ -86,6 +86,14 @@
                 android:gravity="center"
                 android:text="@string/devices_empty_text"
                 android:textAppearance="@style/TextAppearance.Sipy.Body" />
+
+            <tues.sipy.app.ui.button.SipyOutlinedButton
+                android:id="@+id/empty_add_device_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/add_device_title"
+                app:icon="@drawable/ic_plus" />
         </LinearLayout>
 
         <LinearLayout

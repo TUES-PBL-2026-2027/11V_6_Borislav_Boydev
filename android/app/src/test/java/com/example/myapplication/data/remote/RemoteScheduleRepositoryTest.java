@@ -3,6 +3,7 @@ package tues.sipy.app.data.remote;
 import static tues.sipy.app.testing.TestTime.at;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import tues.sipy.app.data.DataError;
 import tues.sipy.app.domain.schedule.RepeatInterval;
@@ -134,6 +135,43 @@ public class RemoteScheduleRepositoryTest {
         RecordedRequest request = server.takeRequest();
         assertEquals("POST", request.getMethod());
         assertEquals("/prod/devices/d1/skip-next", request.getPath());
+    }
+
+    @Test
+    public void getSchedules_readsSkippedRuns() throws Exception {
+        server.enqueue(new MockResponse().setBody("{\"waterings\":[]}"));
+        server.enqueue(new MockResponse().setBody("{\"schedules\":[" + SCHEDULE_JSON.replace("}",
+                ",\"skipped_runs\":[\"2026-06-11T04:00:00Z\"]}") + "]}"));
+        AwaitedResult<List<Schedule>> result = new AwaitedResult<>();
+        repository.getSchedules("d1", result);
+
+        assertTrue(result.value().get(0).isSkipped(at(2026, 6, 11, 7, 0)));
+    }
+
+    @Test
+    public void skipRun_postsTheRunTimeInUtc() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(201));
+        AwaitedResult<Void> result = new AwaitedResult<>();
+        repository.skipRun(newSchedule().withId("5"), at(2026, 6, 11, 7, 0), result);
+
+        result.value();
+        RecordedRequest request = server.takeRequest();
+        assertEquals("POST", request.getMethod());
+        assertEquals("/prod/devices/d1/schedules/5/skips", request.getPath());
+        assertEquals("2026-06-11T04:00:00Z", new JSONObject(request.getBody().readUtf8()).getString("run_at"));
+    }
+
+    @Test
+    public void undoSkipRun_deletesWithTheRunTimeAsQuery() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(204));
+        AwaitedResult<Void> result = new AwaitedResult<>();
+        repository.undoSkipRun(newSchedule().withId("5"), at(2026, 6, 11, 7, 0), result);
+
+        assertNull(result.value());
+        RecordedRequest request = server.takeRequest();
+        assertEquals("DELETE", request.getMethod());
+        assertEquals("/prod/devices/d1/schedules/5/skips", request.getRequestUrl().encodedPath());
+        assertEquals("2026-06-11T04:00:00Z", request.getRequestUrl().queryParameter("run_at"));
     }
 
     @Test

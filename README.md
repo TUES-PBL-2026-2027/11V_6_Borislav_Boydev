@@ -22,7 +22,7 @@ opens a valve on a schedule, and an Android app lets the user add devices and pl
   schedules)               devices, schedules)
 ```
 
-Each device has a sticker with a code such as `SIPY-4F2A-7K3M`. The user types it in the app
+Each device has a sticker with a code such as `SIPY-47AC-C3PO`. The user types it in the app
 to register the device to their account.
 
 ## Getting started

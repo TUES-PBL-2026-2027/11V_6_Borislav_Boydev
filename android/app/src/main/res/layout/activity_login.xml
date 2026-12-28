@@ -85,5 +85,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/login_action_sign_in" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="2dp"
+                android:labelFor="@+id/sign_up_link"
+                android:text="@string/login_hint_no_account"
+                android:textColor="@color/sipy_text_muted"
+                android:textSize="14sp" />
+            <tues.sipy.app.ui.button.SipyTextButton
+                android:id="@+id/sign_up_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_action_sign_up" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

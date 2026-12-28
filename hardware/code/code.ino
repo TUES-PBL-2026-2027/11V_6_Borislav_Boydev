@@ -2,9 +2,9 @@
 #include "secrets.h"
 #include "AwsCloudClient.h"
 #include "BootButton.h"
-#include "ClimateSensor.h"
 #include "Clock.h"
 #include "Device.h"
+#include "DhtClimateSensor.h"
 #include "PumpController.h"
 #include "ScheduleStore.h"
 #include "SleepManager.h"
@@ -18,7 +18,7 @@ ScheduleStore scheduleStore(config::STORAGE_NAMESPACE);
 WateringPlanner planner;
 WifiProvisioner wifi(config::SETUP_AP_NAME, SECRET_SETUP_AP_PASSWORD);
 SleepManager sleepManager(pump, bootButton.wakePin());
-MockClimateSensor sensor;
+DhtClimateSensor sensor(config::DHT_PIN);
 AwsCloudClient cloud(config::DEVICE_ID, SECRET_AWS_IOT_ENDPOINT, SECRET_AWS_ROOT_CA, SECRET_DEVICE_CERT,
                      SECRET_DEVICE_PRIVATE_KEY, deviceClock);
 Device device(pump, bootButton, deviceClock, scheduleStore, planner, wifi, sleepManager, sensor, cloud);

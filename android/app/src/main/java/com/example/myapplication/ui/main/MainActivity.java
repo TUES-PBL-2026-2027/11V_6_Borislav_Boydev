@@ -10,8 +10,10 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import tues.sipy.app.AppContainer;
 import tues.sipy.app.R;
 import tues.sipy.app.ui.climate.ClimateFragment;
+import tues.sipy.app.ui.common.NotificationPermission;
 import tues.sipy.app.ui.common.SignedIn;
 import tues.sipy.app.ui.common.WindowInsets;
 import tues.sipy.app.ui.home.HomeFragment;
@@ -19,6 +21,8 @@ import tues.sipy.app.ui.plan.PlanFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public final class MainActivity extends AppCompatActivity {
+
+    private final NotificationPermission notificationPermission = new NotificationPermission(this);
 
     @NonNull
     public static Intent fresh(@NonNull Context context) {
@@ -43,6 +47,8 @@ public final class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemReselectedListener(item -> { });
         if (savedInstanceState == null) {
             showTab(R.id.tab_home);
+            AppContainer.from(this).pushRegistrar().registerCurrentToken();
+            notificationPermission.requestIfNeeded();
         }
     }
 

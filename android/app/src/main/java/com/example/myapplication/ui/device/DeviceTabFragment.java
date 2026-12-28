@@ -76,6 +76,8 @@ public abstract class DeviceTabFragment<V extends DeviceTabView> extends Fragmen
         view.findViewById(R.id.settings_button).setOnClickListener(DebouncedClickListener.wrap(
                 v -> startActivity(new Intent(requireContext(), SettingsActivity.class))));
         view.findViewById(R.id.retry_button).setOnClickListener(v -> presenter.refresh());
+        view.findViewById(R.id.empty_add_device_button).setOnClickListener(
+                DebouncedClickListener.wrap(v -> openAddDevice()));
         bindContent(content);
         presenter = createPresenter(AppContainer.from(requireContext()));
         presenter.attach(self());
@@ -131,7 +133,11 @@ public abstract class DeviceTabFragment<V extends DeviceTabView> extends Fragmen
         devicePicker.setText(device.name());
         devicePicker.setContentDescription(getString(R.string.device_picker_description, device.name()));
         devicePicker.setOnClickListener(DebouncedClickListener.wrap(v ->
-                DeviceSheet.show(requireContext(), selection, presenter::onDeviceChosen)));
+                DeviceSheet.show(requireContext(), selection, presenter::onDeviceChosen, this::openAddDevice)));
+    }
+
+    private void openAddDevice() {
+        startActivity(AddDeviceActivity.intent(requireContext()));
     }
 
     @Override

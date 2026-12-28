@@ -75,7 +75,7 @@ public final class HomeFragment extends DeviceTabFragment<HomeView> implements H
         if (state.watering()) {
             watering.setText(getString(R.string.home_watering_until, texts.time(state.wateringUntil())));
         }
-        showNext(state.next(), state.nextSkipped(), state.changing());
+        showNext(state.next(), state.nextSkipped(), state.skipUndoable(), state.changing());
         ClimateReading latest = state.latest();
         climateCard.setVisibility(latest == null ? View.GONE : View.VISIBLE);
         if (latest != null) {
@@ -84,7 +84,7 @@ public final class HomeFragment extends DeviceTabFragment<HomeView> implements H
         }
     }
 
-    private void showNext(UpcomingRun next, boolean skipped, boolean changing) {
+    private void showNext(UpcomingRun next, boolean skipped, boolean undoable, boolean changing) {
         skipButton.setVisibility(next == null ? View.GONE : View.VISIBLE);
         if (next == null) {
             nextTime.setText(R.string.home_nothing_planned);
@@ -96,7 +96,7 @@ public final class HomeFragment extends DeviceTabFragment<HomeView> implements H
                 texts.duration(next.schedule().durationMinutes()));
         nextDetails.setText(skipped ? getString(R.string.home_next_cancelled, details) : details);
         skipButton.setChecked(skipped);
-        skipButton.setEnabled(!changing && !skipped);
+        skipButton.setEnabled(!changing && (!skipped || undoable));
         skipButton.setOnClickListener(v -> presenter.onSkipClicked(next));
     }
 }

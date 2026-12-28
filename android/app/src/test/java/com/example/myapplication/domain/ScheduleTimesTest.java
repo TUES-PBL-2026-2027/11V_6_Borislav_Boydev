@@ -23,7 +23,7 @@ public class ScheduleTimesTest {
     private final ScheduleTimes times = new ScheduleTimes(TestTime.SOFIA);
 
     private Schedule schedule(int startMinute, RepeatInterval interval, long anchorAt) {
-        return new Schedule("s", "SIPY-4F2A", "Test", startMinute, interval, 10, true,
+        return new Schedule("s", "SIPY-47AC", "Test", startMinute, interval, 10, true,
                 times.epochDay(anchorAt));
     }
 

@@ -15,6 +15,8 @@ public enum RepeatInterval {
     EVERY_3_DAYS(72),
     WEEKLY(168);
 
+    private static final int MAX_HOURS_FOR_SINGLE_SKIP = 24;
+
     private final int hours;
 
     RepeatInterval(int hours) {
@@ -27,6 +29,10 @@ public enum RepeatInterval {
 
     public boolean isSubDaily() {
         return hours < 24;
+    }
+
+    public boolean allowsSingleRunSkip() {
+        return hours <= MAX_HOURS_FOR_SINGLE_SKIP;
     }
 
     public int timesPerDay() {

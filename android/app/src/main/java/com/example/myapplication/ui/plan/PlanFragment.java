@@ -61,31 +61,59 @@ public final class PlanFragment extends DeviceTabFragment<PlanView> implements P
     }
 
     @Override
-    public void showPlan(@NonNull String deviceId, @NonNull List<PlanItem> items) {
+    public void showPlan(@NonNull String deviceId, @NonNull List<PlanItem> items, boolean changing) {
         showContentArea();
         emptyText.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
         newButton.setOnClickListener(DebouncedClickListener.wrap(
                 v -> startActivity(ScheduleEditActivity.forNew(requireContext(), deviceId))));
         list.removeAllViews();
         for (PlanItem item : items) {
-            list.addView(rowFor(item));
+            list.addView(rowFor(item, changing));
         }
     }
 
-    private View rowFor(PlanItem item) {
+    private View rowFor(PlanItem item, boolean changing) {
         Schedule schedule = item.schedule();
         View row = LayoutInflater.from(requireContext()).inflate(R.layout.item_schedule, list, false);
         ((TextView) row.findViewById(R.id.schedule_time)).setText(texts.timeOfDay(schedule.startMinute()));
         ((TextView) row.findViewById(R.id.schedule_name)).setText(schedule.name());
         ((TextView) row.findViewById(R.id.schedule_details)).setText(getString(R.string.two_parts,
                 texts.interval(schedule.interval()), texts.duration(schedule.durationMinutes())));
-        ((TextView) row.findViewById(R.id.schedule_next)).setText(nextText(item.next()));
+        TextView next = row.findViewById(R.id.schedule_next);
+        next.setText(nextText(item.next()));
+        next.setVisibility(item.skippableRuns().isEmpty() ? View.VISIBLE : View.GONE);
+        ViewGroup runs = row.findViewById(R.id.schedule_runs);
+        runs.setVisibility(item.skippableRuns().isEmpty() ? View.GONE : View.VISIBLE);
+        for (UpcomingRun run : item.skippableRuns()) {
+            runs.addView(runRowFor(runs, run, changing));
+        }
         MaterialSwitch enabled = row.findViewById(R.id.schedule_enabled);
         enabled.setChecked(schedule.enabled());
         enabled.setContentDescription(getString(R.string.schedule_enabled_description, schedule.name()));
         enabled.setOnCheckedChangeListener((button, isChecked) -> presenter.onEnabledChanged(schedule, isChecked));
         row.setOnClickListener(DebouncedClickListener.wrap(v -> startActivity(
                 ScheduleEditActivity.forExisting(requireContext(), schedule.deviceId(), schedule.requireId()))));
+        return row;
+    }
+
+    private View runRowFor(ViewGroup parent, UpcomingRun run, boolean changing) {
+        View row = LayoutInflater.from(requireContext()).inflate(R.layout.item_run, parent, false);
+        boolean skipped = run.schedule().isSkipped(run.startsAt());
+        String when = texts.dayAndTime(run.startsAt());
+        ((TextView) row.findViewById(R.id.run_time)).setText(
+                skipped ? getString(R.string.plan_run_skipped, when) : when);
+        TextView action = row.findViewById(R.id.run_action);
+        action.setText(skipped ? R.string.plan_undo_skip : R.string.plan_skip_run);
+        action.setContentDescription(getString(
+                skipped ? R.string.plan_undo_skip_description : R.string.plan_skip_run_description, when));
+        action.setEnabled(!changing);
+        action.setOnClickListener(DebouncedClickListener.wrap(v -> {
+            if (skipped) {
+                presenter.onUndoSkipClicked(run);
+            } else {
+                presenter.onSkipRunClicked(run);
+            }
+        }));
         return row;
     }
 

@@ -17,6 +17,7 @@ public final class SettingsPresenter extends BasePresenter<SettingsView> {
     private final DeviceSelector selector;
     @Nullable private Device device;
     private boolean loading;
+    private boolean removing;
 
     public SettingsPresenter(@NonNull Session session, @NonNull DeviceSelector selector) {
         this.session = session;
@@ -32,6 +33,7 @@ public final class SettingsPresenter extends BasePresenter<SettingsView> {
         }
         view.showAccount(email);
         view.showDevice(device);
+        view.setRemoving(removing);
         if (device == null && !loading) {
             load();
         }
@@ -40,6 +42,44 @@ public final class SettingsPresenter extends BasePresenter<SettingsView> {
     public void onSignOutClicked() {
         session.end();
         withView(SettingsView::goToLogin);
+    }
+
+    public void onRemoveClicked() {
+        Device shown = device;
+        if (shown != null && !removing) {
+            withView(view -> view.confirmRemove(shown));
+        }
+    }
+
+    public void onRemoveConfirmed() {
+        Device removed = device;
+        if (removed == null || removing) {
+            return;
+        }
+        removing = true;
+        withView(view -> view.setRemoving(true));
+        selector.remove(removed.id(), new DataCallback<Void>() {
+            @Override
+            public void onSuccess(@Nullable Void nothing) {
+                removing = false;
+                device = null;
+                withView(view -> {
+                    view.setRemoving(false);
+                    view.showDevice(null);
+                    view.showDeviceRemoved(removed);
+                });
+                load();
+            }
+
+            @Override
+            public void onError(@NonNull DataError error) {
+                removing = false;
+                withView(view -> {
+                    view.setRemoving(false);
+                    view.showMessage(error);
+                });
+            }
+        });
     }
 
     private void load() {

@@ -46,6 +46,20 @@ class SkipNextWateringCommand : public ShadowCommand {
   uint64_t token_;
 };
 
+class SkipRunsCommand : public ShadowCommand {
+ public:
+  SkipRunsCommand(std::vector<SkippedRun> runs, time_t receivedAt) : runs_(std::move(runs)), receivedAt_(receivedAt) {}
+
+  void apply(ScheduleStore& store) override {
+    store.saveSkippedRuns(runs_, receivedAt_);
+    LOG("Saved %u skipped runs\n", static_cast<unsigned>(store.skippedRuns().size()));
+  }
+
+ private:
+  std::vector<SkippedRun> runs_;
+  time_t receivedAt_;
+};
+
 inline std::vector<std::unique_ptr<ShadowCommand>> shadowCommandsFor(const CloudUpdate& update,
                                                                      const WateringPlanner& planner, time_t now) {
   std::vector<std::unique_ptr<ShadowCommand>> commands;
@@ -54,6 +68,9 @@ inline std::vector<std::unique_ptr<ShadowCommand>> shadowCommandsFor(const Cloud
   }
   if (update.hasSkipToken) {
     commands.emplace_back(new SkipNextWateringCommand(update.skipToken));
+  }
+  if (update.hasSkippedRuns) {
+    commands.emplace_back(new SkipRunsCommand(update.skippedRuns, now));
   }
   return commands;
 }

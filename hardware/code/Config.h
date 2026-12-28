@@ -11,9 +11,6 @@
 #define LOG(...)
 #endif
 
-#define SIPY_MOCK_TEMPERATURE 0
-#define SIPY_MOCK_TEMPERATURE_C 0.5f
-
 namespace config {
 
 constexpr const char* DEVICE_ID = "SIPY-47AC";
@@ -54,6 +51,7 @@ constexpr uint32_t MIN_SLEEP_S = 5;
 
 constexpr uint8_t MAX_DURATION_MIN = 60;
 constexpr uint8_t MAX_SCHEDULES = 16;
+constexpr uint8_t MAX_SKIPPED_RUNS = 20;
 constexpr float FROST_LIMIT_C = 1.0f;
 
 }

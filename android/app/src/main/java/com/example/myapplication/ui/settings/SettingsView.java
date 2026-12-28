@@ -12,6 +12,12 @@ public interface SettingsView {
 
     void showDevice(@Nullable Device device);
 
+    void confirmRemove(@NonNull Device device);
+
+    void setRemoving(boolean removing);
+
+    void showDeviceRemoved(@NonNull Device device);
+
     void showMessage(@NonNull DataError error);
 
     void goToLogin();

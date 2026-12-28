@@ -2,8 +2,10 @@ package tues.sipy.app.domain.schedule;
 
 import androidx.annotation.NonNull;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
+import java.util.List;
 import java.util.TimeZone;
 
 public final class ScheduleTimes {
@@ -33,6 +35,21 @@ public final class ScheduleTimes {
             }
         }
         return NEVER;
+    }
+
+    @NonNull
+    public List<Long> nextRuns(@NonNull Schedule schedule, long after, int count) {
+        List<Long> runs = new ArrayList<>();
+        long from = after;
+        while (runs.size() < count) {
+            long run = nextRun(schedule, from);
+            if (run == NEVER) {
+                break;
+            }
+            runs.add(run);
+            from = run;
+        }
+        return runs;
     }
 
     public long currentRun(@NonNull Schedule schedule, long now) {

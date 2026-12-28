@@ -28,9 +28,16 @@ struct WateringEvent {
   WateringStatus status;
 };
 
+struct SkippedRun {
+  uint32_t scheduleId;
+  time_t runAt;
+};
+
 struct CloudUpdate {
-  bool hasSchedules;
+  bool hasSchedules = false;
   std::vector<Schedule> schedules;
-  bool hasSkipToken;
-  uint64_t skipToken;
+  bool hasSkipToken = false;
+  uint64_t skipToken = 0;
+  bool hasSkippedRuns = false;
+  std::vector<SkippedRun> skippedRuns;
 };

@@ -108,6 +108,7 @@ public final class SipyApi {
                 return DataError.withMessage(DataError.Kind.NOT_FOUND, message);
             case HttpURLConnection.HTTP_BAD_REQUEST:
             case HttpURLConnection.HTTP_FORBIDDEN:
+            case HttpURLConnection.HTTP_CONFLICT:
                 return DataError.withMessage(DataError.Kind.REJECTED, message);
             default:
                 return DataError.withMessage(DataError.Kind.UNKNOWN, message);

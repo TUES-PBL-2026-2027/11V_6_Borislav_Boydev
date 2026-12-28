@@ -13,4 +13,8 @@ public interface ScheduleEditing {
     void setEnabled(@NonNull Schedule schedule, boolean enabled, @NonNull DataCallback<Schedule> callback);
 
     void skipNextWatering(@NonNull String deviceId, @NonNull DataCallback<Void> callback);
+
+    void skipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback);
+
+    void undoSkipRun(@NonNull Schedule schedule, long runAt, @NonNull DataCallback<Void> callback);
 }

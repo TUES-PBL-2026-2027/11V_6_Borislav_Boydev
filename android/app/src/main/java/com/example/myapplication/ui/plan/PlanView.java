@@ -8,5 +8,5 @@ import java.util.List;
 
 public interface PlanView extends DeviceTabView {
 
-    void showPlan(@NonNull String deviceId, @NonNull List<PlanItem> items);
+    void showPlan(@NonNull String deviceId, @NonNull List<PlanItem> items, boolean changing);
 }

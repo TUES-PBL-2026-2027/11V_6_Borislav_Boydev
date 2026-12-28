@@ -17,6 +17,8 @@ public interface LoginContract {
         void showAuthFailure(@NonNull AuthFailure failure);
 
         void navigateAfterSignIn();
+
+        void navigateToConfirm(@NonNull String email);
     }
 
     interface Presenter {

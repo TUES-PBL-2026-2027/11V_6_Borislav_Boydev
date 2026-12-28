@@ -33,6 +33,40 @@ public final class DeviceSelector {
         });
     }
 
+    public void claim(@NonNull String code, @NonNull DataCallback<Device> callback) {
+        devices.claimDevice(code, new DataCallback<Device>() {
+            @Override
+            public void onSuccess(@Nullable Device device) {
+                if (device != null) {
+                    store.select(device.id());
+                }
+                callback.onSuccess(device);
+            }
+
+            @Override
+            public void onError(@NonNull DataError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+    public void remove(@NonNull String deviceId, @NonNull DataCallback<Void> callback) {
+        devices.removeDevice(deviceId, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(@Nullable Void nothing) {
+                if (isSelected(deviceId)) {
+                    store.select(null);
+                }
+                callback.onSuccess(null);
+            }
+
+            @Override
+            public void onError(@NonNull DataError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
     public void select(@Nullable String deviceId) {
         store.select(deviceId);
     }
