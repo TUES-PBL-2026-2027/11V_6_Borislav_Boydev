@@ -1,5 +1,3 @@
-"""Business rules. No SQL and no AWS calls here: those come in through the constructors."""
-
 import hashlib
 import hmac
 import re
@@ -18,18 +16,13 @@ DEFAULT_WATERING_LIMIT = 20
 MAX_WATERING_LIMIT = 100
 WATERING_STATUSES = ("done", "skipped")
 _START_TIME_PATTERN = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
-# Sticker code: codename (as the IoT Thing name) + a 4-character secret, e.g. SIPY-47AC-C3PO.
 _DEVICE_CODE_PATTERN = re.compile(r"^(SIPY-[0-9A-F]{4})-([0-9A-Z]{4})$")
-# The device keeps at most this many skipped runs in flash, so the shadow never sends more.
 MAX_SKIPPED_RUNS = 20
-# For longer intervals the app and the device may anchor runs on different days, so a single run
-# could be skipped on one side and not the other.
 MAX_SKIPPABLE_INTERVAL_HOURS = 24
 INVALID_CODE_MESSAGE = "Device code not recognised"
 
 
 def validate_schedule(data):
-    """Checks a schedule from the app and returns only the fields we store."""
     if not isinstance(data, dict):
         raise BadRequest("Body must be a JSON object")
 
@@ -80,7 +73,6 @@ def parse_bounded_int(raw, default, minimum, maximum, field):
 
 
 def parse_device_code(code):
-    """Splits a sticker code into (codename, secret), or raises BadRequest."""
     match = _DEVICE_CODE_PATTERN.match(str(code or "").strip().upper())
     if not match:
         raise BadRequest("code must look like SIPY-XXXX-XXXX")
@@ -92,7 +84,6 @@ def hash_claim_secret(secret):
 
 
 def parse_run_at(raw, now):
-    """Validates a planned run time from the app and returns it as a UTC ISO string (minute precision)."""
     try:
         run_at = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
     except ValueError:
@@ -127,7 +118,6 @@ class DeviceService:
         codename, secret = parse_device_code(code)
         device = self._devices.find_for_claim(codename)
         stored_hash = (device or {}).get("claim_secret") or ""
-        # Same answer for "no such device" and "wrong secret", so codes can't be guessed one part at a time.
         if device is None or not hmac.compare_digest(
             stored_hash, hash_claim_secret(secret)
         ):
@@ -157,7 +147,6 @@ class DeviceService:
     def require_owned(self, user_id, device_id):
         device = self._devices.find_owned(device_id, user_id)
         if device is None:
-            # Same answer for "doesn't exist" and "not yours", so ids can't be probed.
             raise NotFound("Device not found")
         return device
 
@@ -198,7 +187,6 @@ class ScheduleService:
         self._sync_shadow(device)
 
     def skip_next(self, device):
-        # A new token each time: the device skips one watering whenever the token changes.
         token = int(self._clock() * 1000)
         self._shadow.update_desired(device["codename"], {"skip_token": token})
         return token
@@ -243,7 +231,6 @@ class ScheduleService:
         return datetime.fromtimestamp(self._clock(), tz=timezone.utc)
 
     def _sync_shadow(self, device):
-        # Arrays in a shadow are replaced whole, so we always send the full lists.
         enabled = [
             {
                 key: s[key]
@@ -258,12 +245,11 @@ class ScheduleService:
 
 
 class PushService:
-    """Remembers where to send a user's push notifications."""
 
     def __init__(self, users, push_gateway):
         self._users = users
         self._push_gateway = (
-            push_gateway  # None until the SNS platform application exists
+            push_gateway
         )
 
     def register(self, user_id, data):
@@ -302,7 +288,6 @@ def _summary(values):
 
 
 class TelemetryService:
-    """Handles messages from the IoT rule: readings and watering events."""
 
     def __init__(
         self, devices, readings, waterings, notifier, freeze_threshold_c, logger
@@ -344,7 +329,6 @@ class TelemetryService:
         )
         self._readings.add(device["id"], measured_at, temperature, humidity)
 
-        # Warn once when it crosses into freezing, not on every cold reading.
         was_freezing = (
             previous is not None
             and previous["temperature_c"] <= self._freeze_threshold_c

@@ -1,4 +1,3 @@
-"""Thin wrapper over the RDS Data API, so repositories only deal with SQL and dicts."""
 import json
 
 
@@ -10,7 +9,6 @@ class DataApi:
         self._database = database
 
     def query(self, sql, **params):
-        """Runs a statement and returns its rows (also works for INSERT ... RETURNING)."""
         response = self._run(sql, params, formatRecordsAs="JSON")
         return json.loads(response.get("formattedRecords") or "[]")
 
@@ -19,7 +17,6 @@ class DataApi:
         return rows[0] if rows else None
 
     def execute(self, sql, **params):
-        """Runs a statement and returns how many rows it changed."""
         return self._run(sql, params).get("numberOfRecordsUpdated", 0)
 
     def _run(self, sql, params, **extra):
@@ -34,7 +31,6 @@ class DataApi:
 
 
 def _to_parameter(name, value):
-    # bool must be checked before int: in Python, True is also an int.
     if value is None:
         field = {"isNull": True}
     elif isinstance(value, bool):

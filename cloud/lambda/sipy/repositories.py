@@ -1,8 +1,3 @@
-"""Data access. This is the only place in the backend that contains SQL."""
-
-# Timestamps and times are sent as strings and cast in SQL, so the Data API needs no type hints.
-
-
 class UserRepository:
     def __init__(self, db):
         self._db = db
@@ -61,7 +56,6 @@ class DeviceRepository:
         )
 
     def claim(self, device_id, user_id):
-        # "user_id IS NULL" makes the claim atomic: two users can't take the same device at once.
         return self._db.query_one(
             "UPDATE devices SET user_id = :user_id WHERE id = :id AND user_id IS NULL "
             f"RETURNING {self._COLUMNS}",

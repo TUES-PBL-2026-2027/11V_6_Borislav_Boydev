@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "784281569925",
+    "project_id": "sipy-b29f7",
+    "storage_bucket": "sipy-b29f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:784281569925:android:fc35a873314e12dd0e37ec",
+        "android_client_info": {
+          "package_name": "tues.sipy.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAT29t7wzBoI4MyDzR4_Crg3ropsZAJH3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

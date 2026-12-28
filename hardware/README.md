@@ -21,6 +21,12 @@ Command line:
 arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=huge_app hardware/code
 ```
 
+## Wiring
+
+> ⚠️ **The hardware is still experimental.** The parts, the wiring and the schematic are a working prototype, not the final product. They may still change, and the full test with all the hardware together hasn't been done yet.
+
+Schematic: [`schematic/sipy-schematic.pdf`](schematic/sipy-schematic.pdf) (KiCad project in [`schematic/`](schematic/)); wiring table and safety notes in [docs/device-setup.md](../docs/device-setup.md#2-wiring).
+
 ## Climate sensor
 
 DHT11 module: DATA on GPIO 4 (`config::DHT_PIN`), VCC on 3V3, GND. The module has its own pull-up resistor.

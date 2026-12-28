@@ -1,5 +1,3 @@
-"""In-memory stand-ins for the repositories and AWS gateways, used by the unit tests."""
-
 import logging
 
 
@@ -188,7 +186,6 @@ ALICE_DEVICE = {
     "name": "Градина",
     "last_seen_at": None,
 }
-# Sticker secret "C3PO" hashed with SHA-256, as stored in devices.claim_secret.
 UNCLAIMED_DEVICE = {
     "id": 2,
     "user_id": None,

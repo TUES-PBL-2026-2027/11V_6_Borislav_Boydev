@@ -1,6 +1,3 @@
-"""Errors that map directly to an HTTP status code."""
-
-
 class ApiError(Exception):
     status = 500
 

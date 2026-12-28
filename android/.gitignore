@@ -15,4 +15,3 @@ local.properties
 *.keystore
 
 *.log
-app/google-services.json

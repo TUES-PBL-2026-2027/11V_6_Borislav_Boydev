@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "sipy") (type "KiCad") (uri "${KIPRJMOD}/sipy.kicad_sym") (options "") (descr "Sipy project symbols"))
+)

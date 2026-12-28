@@ -1,9 +1,7 @@
-"""Adapters around AWS services, so the services don't depend on boto3 directly."""
 import json
 
 
 class ShadowGateway:
-    """Writes the desired state of a Thing's classic Device Shadow."""
 
     def __init__(self, iot_data_client):
         self._client = iot_data_client
@@ -14,7 +12,6 @@ class ShadowGateway:
 
 
 class SnsPushGateway:
-    """Talks to the SNS platform application that forwards messages to Firebase Cloud Messaging."""
 
     def __init__(self, sns_client, platform_application_arn, logger):
         self._client = sns_client
@@ -22,11 +19,9 @@ class SnsPushGateway:
         self._log = logger
 
     def endpoint_for(self, fcm_token):
-        # CreatePlatformEndpoint is idempotent for the same token, so re-registering is safe.
         response = self._client.create_platform_endpoint(
             PlatformApplicationArn=self._platform_application_arn, Token=fcm_token)
         endpoint_arn = response["EndpointArn"]
-        # FCM can disable an endpoint after a token error; a fresh registration means the token works again.
         self._client.set_endpoint_attributes(
             EndpointArn=endpoint_arn, Attributes={"Token": fcm_token, "Enabled": "true"})
         return endpoint_arn
@@ -48,7 +43,6 @@ class SnsPushGateway:
 
 
 class PushNotifier:
-    """Sends the freeze warning to the phone of the device's owner."""
 
     def __init__(self, users, push_gateway, logger):
         self._users = users
@@ -70,7 +64,6 @@ class PushNotifier:
 
 
 class LogNotifier:
-    """Used when no SNS topic is configured: the warning only goes to the logs."""
 
     def __init__(self, logger):
         self._log = logger

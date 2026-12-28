@@ -1,4 +1,3 @@
-"""Maps API Gateway proxy requests to service calls and back to HTTP responses."""
 import json
 import re
 

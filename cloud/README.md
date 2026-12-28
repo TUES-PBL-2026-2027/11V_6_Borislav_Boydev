@@ -64,7 +64,7 @@ All routes need `Authorization: <Cognito ID token>`. Errors are `{"error": "..."
 | Method | Path | Body | Returns |
 | --- | --- | --- | --- |
 | GET | /devices | – | devices with their latest reading |
-| POST | /devices/claim | `{"code": "SIPY-47AC-C3PO"}` | 200 device · 400 bad format · 404 unknown or wrong secret · 409 already claimed |
+| POST | /devices/claim | `{"code": "SIPY-47AC-7K3M"}` | 200 device · 400 bad format · 404 unknown or wrong secret · 409 already claimed |
 | DELETE | /devices/{id} | – | 204 (releases the device) |
 | GET | /devices/{id}/climate?hours=24 | – | readings + min/avg/max |
 | GET | /devices/{id}/schedules | – | schedules, each with `skipped_runs` |

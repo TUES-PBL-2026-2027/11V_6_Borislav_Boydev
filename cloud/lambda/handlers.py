@@ -1,8 +1,3 @@
-"""Lambda entry points. This file only wires the objects together (composition root).
-
-sipy-api       -> handler: handlers.api_handler
-sipy-telemetry -> handler: handlers.telemetry_handler
-"""
 import logging
 import os
 from functools import lru_cache
@@ -28,14 +23,12 @@ def telemetry_handler(event, context):
     try:
         result = _telemetry().ingest(event)
     except ValueError as error:
-        # A malformed message will never succeed, so log it instead of letting Lambda retry it.
         logger.warning("Rejected telemetry from %s: %s (%s)", event.get("codename"), error, event)
         return {"result": "invalid"}
     logger.info("Telemetry from %s: %s", event.get("codename"), result)
     return {"result": result}
 
 
-# Built once per Lambda container and reused across requests.
 @lru_cache(maxsize=1)
 def _db():
     import boto3
@@ -45,7 +38,6 @@ def _db():
 
 @lru_cache(maxsize=1)
 def _push_gateway():
-    """None until PUSH_PLATFORM_APP_ARN is set, so the backend works before Firebase/SNS exist."""
     platform_arn = os.environ.get("PUSH_PLATFORM_APP_ARN")
     if not platform_arn:
         return None

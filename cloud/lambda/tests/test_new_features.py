@@ -23,7 +23,7 @@ from tests.fakes import (
     FakeUsers,
 )
 
-NOW = 1766400000.0  # 2025-12-22T10:40:00Z
+NOW = 1766400000.0
 DAILY = {
     "name": "Сутрин",
     "start_time": "07:00",
@@ -67,7 +67,6 @@ class ClaimTest(unittest.TestCase):
         self.assertEqual(wrong.exception.message, unknown.exception.message)
 
     def test_device_without_secret_cannot_be_claimed(self):
-        # ALICE_DEVICE has no claim_secret; even after release it must not be claimable without one.
         self.service.release(1, 1)
         with self.assertRaises(NotFound):
             self.service.claim(2, "SIPY-47AC-C3PO")

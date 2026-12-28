@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Calls the real API with a real Cognito token. Run it in AWS CloudShell.
-# Usage: API=https://xxxx.execute-api.eu-central-1.amazonaws.com/prod CLIENT_ID=... \
-#        SIPY_USER=you@example.com SIPY_PASSWORD='...' ./smoke-test.sh
 set -euo pipefail
 
 : "${API:?set API}" "${CLIENT_ID:?set CLIENT_ID}" "${SIPY_USER:?set SIPY_USER}" "${SIPY_PASSWORD:?set SIPY_PASSWORD}"
